@@ -9,6 +9,10 @@ const routes = [
   "/pricing",
   "/download",
   "/contact",
+  "/research",
+  "/hashcat",
+  "/lumi-bloom/",
+  "/lumi-bloom/ios/",
   "/privacy",
   "/how-to-use",
   "/how-to-use/browser",
@@ -19,11 +23,10 @@ const routes = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-07-28T00:00:00+09:00");
   return routes.map((route) => ({
-    url: `https://aiwork.to${route}`,
-    lastModified,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/privacy" ? 0.6 : 0.8,
+    url: new URL(
+      route.endsWith("/") ? route : route + "/",
+      "https://aiwork.to/",
+    ).href,
   }));
 }

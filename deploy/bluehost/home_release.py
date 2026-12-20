@@ -26,7 +26,7 @@ def stage(root: Path, dest: Path, site=False):
               "images/aiwork-b20-128.png", "images/aiwork-b20-192.png",
               "images/aiwork-b20-512.png", "security-hardening.js", "webmcp.js"}
     if site:
-        pages.update({"404.html", "404/index.html", "manifest.webmanifest", "favicon.ico"})
+        pages.update({"404.html", "404/index.html", "manifest.webmanifest", "favicon.ico", "sitemap.xml", "robots.txt"})
         for route in PUBLIC_ROUTES:
             pages.update(f"{route}/{name}" for name in (
                 "index.html", "index.txt", "__next._index.txt", "__next._tree.txt",

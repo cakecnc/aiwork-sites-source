@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "large",
   },
   manifest: "/manifest.webmanifest",
   icons: {
@@ -62,7 +63,8 @@ const structuredData = [
     alternateName: "C&C Corporation",
     url: "https://aiwork.to",
     email: SUPPORT_EMAIL,
-    telephone: "080-664-7077",
+    logo: "https://aiwork.to/images/aiwork-b20-512.png",
+    telephone: "+82-80-664-7077",
     address: {
       "@type": "PostalAddress",
       addressCountry: "KR",

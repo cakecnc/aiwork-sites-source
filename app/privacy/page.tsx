@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../page-metadata";
 import Link from "next/link";
 import {
   KoreanPrivacyDetails,
@@ -8,12 +9,11 @@ import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { SUPPORT_EMAIL } from "../site-config";
 
-export const metadata: Metadata = {
-  title: "AIWORK Browser 개인정보처리방침",
-  description:
-    "AIWORK Browser의 현재 탭 수집, 로컬 저장, Google Drive appDataFolder 사용과 삭제·철회 절차를 설명합니다.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/privacy",
+  "AIWORK Browser 개인정보처리방침",
+  "AIWORK Browser의 현재 탭 수집, 로컬 저장, Google Drive appDataFolder 사용과 삭제·철회 절차를 설명합니다.",
+);
 
 const policyVersion = "2026-07-28";
 const effectiveDate = "2026-07-28";

@@ -46,7 +46,7 @@ export default function SiteFooter() {
         주식회사 씨엔씨코퍼레이션 · 사업자등록번호 140-81-50087 · 경기도 부천시
         원미구 부천로198번길 36 (춘의테크노파크 102-208)
         <br />
-        <a href="tel:0806647077">080-664-7077</a> ·{" "}
+        <a href="tel:+82806647077">+82-80-664-7077</a> ·{" "}
         <a href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
       </address>
       <div className="ccLinks">

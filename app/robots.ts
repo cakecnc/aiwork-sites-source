@@ -6,6 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/api/", "/admin/", "/lumi-bloom/admin/", "/lumi-bloom/api/"],
     },
     sitemap: "https://aiwork.to/sitemap.xml",
     host: "https://aiwork.to",

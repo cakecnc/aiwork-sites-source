@@ -89,7 +89,7 @@ export default function DevelopmentInquiry() {
           <a href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
         </p>
         <p>
-          <a href="tel:0806647077">080-664-7077</a>
+          <a href="tel:+82806647077">+82-80-664-7077</a>
         </p>
       </div>
       <div className="dev-fields">
