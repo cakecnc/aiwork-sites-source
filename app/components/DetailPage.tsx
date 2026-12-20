@@ -465,14 +465,14 @@ export default function DetailPage({
 }
 
 function FreeMacDownload({ ko }: { ko: boolean }) {
-  const dmg = "/download/AIWORK-Browser-Free-0.4.4-b19-macOS-universal.dmg";
+  const dmg = "/download/AIWORK-Browser-Free-0.4.4-b20-macOS-universal.dmg";
   return (
     <main className="site-shell detail-shell" id="main-content">
       <SiteHeader active="download" />
       <article className="detail-page" lang={ko ? "ko" : "en"} dir="ltr">
         <header className="detail-hero" id="mac">
           <div className="detail-hero-copy">
-            <span className="section-kicker">macOS · 0.4.4 (19)</span>
+            <span className="section-kicker">macOS · 0.4.4 (20)</span>
             <span className="status-pill">{ko ? "Apple 공증 완료" : "Notarized by Apple"}</span>
             <h1>AIWORK Browser Free</h1>
             <p>{ko ? "웹을 탐색하면서 옆에서 AI와 대화하세요. 무료판은 결제나 라이선스 키 없이 시작할 수 있습니다." : "Browse the web and chat with AI side by side. Start for free without payment or a license key."}</p>
@@ -491,7 +491,7 @@ function FreeMacDownload({ ko }: { ko: boolean }) {
           <div className="content-heading">
             <span>01 · INSTALL</span>
             <h2>{ko ? "Mac에 설치하기" : "Install on your Mac"}</h2>
-            <p>{ko ? "다운로드한 DMG를 열고 AIWORK Browser를 Applications 폴더로 드래그하세요. 디스크 이미지를 꺼낸 뒤 응용 프로그램에서 앱을 열고 작업 폴더를 선택하세요." : "Open the DMG and drag AIWORK Browser into Applications. Eject the disk image, open the app from Applications and select a workspace."}</p>
+            <p>{ko ? "다운로드한 DMG를 열고 AIWORK Browser를 Applications 폴더로 드래그하세요. 디스크 이미지를 꺼낸 뒤 응용 프로그램에서 앱을 열고 작업 폴더를 선택하세요. 새 작업 폴더에서는 처음에 Google에 접속합니다. 기존 폴더는 저장된 탭을 복원합니다." : "Open the DMG and drag AIWORK Browser into Applications. Eject the disk image, open the app from Applications and select a workspace. New workspaces open Google on first launch. Existing workspaces restore saved tabs."}</p>
           </div>
           <div className="content-heading">
             <span>02 · FREE</span>

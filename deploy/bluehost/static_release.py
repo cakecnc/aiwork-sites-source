@@ -83,7 +83,7 @@ for f in root.rglob('*'):
             s = s.replace('</body></html>', tail)
         if download:
             assert n == 'download/index.html'
-            dmg = '/download/AIWORK-Browser-Free-0.4.4-b19-macOS-universal.dmg'
+            dmg = '/download/AIWORK-Browser-Free-0.4.4-b20-macOS-universal.dmg'
             assert s.count('href="' + dmg + '"') == s.count('href="' + dmg + '.sha256"') == 1
             assert 'AIWORK Browser Free' in view(s) and '공증 완료' in view(s)
             assert '공증은 준비 중' not in view(s) and '출시 알림' not in view(s)
