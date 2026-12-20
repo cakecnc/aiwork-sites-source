@@ -5,9 +5,9 @@ import PurchaseInquiryForm from "../components/PurchaseInquiryForm";
 import { SUPPORT_EMAIL } from "../site-config";
 
 export const metadata: Metadata = {
-  title: "AIWORK 문의 | 도입·구매·출시 상담",
+  title: "AIWORK 문의 | 프로그램·앱·웹페이지 개발과 제품 상담",
   description:
-    "AIWORK 도입, 출시 알림, 구매 문의와 Business Workspace에 관한 문의 방법 및 운영 사업자 정보를 안내합니다.",
+    "프로그램, 모바일 앱, 웹페이지 맞춤 개발을 문의하거나 AIWORK 제품 도입과 구매를 상담하세요.",
   alternates: { canonical: "/contact" },
 };
 
@@ -21,7 +21,7 @@ const inquiries = [
   {
     label: "BUSINESS",
     title: "도입 상담",
-    description: "현재 업무 도구, 연결할 자료, 보안과 승인 요구사항을 함께 검토합니다.",
+    description: "현재 업무 도구, 연결할 자료, 보안과 승인 요구사항을 무엇이 필요하세요?",
     subject: "AIWORK 도입 상담",
   },
   {
@@ -40,18 +40,18 @@ export default function ContactPage() {
       status="이메일·전화 상담"
       title={
         <>
-          업무 환경에 맞는 도입을,
+          개발부터 제품 도입까지,
           <br />
-          함께 검토합니다.
+          무엇이 필요하세요?
         </>
       }
-      description="연결할 자료와 현재 업무 흐름, 필요한 결과를 알려주면 AIWORK의 현재 제공 범위와 준비 상태를 기준으로 안내합니다."
+      description="프로그램·앱·웹페이지 개발을 상담하고, AIWORK 제품 도입과 구매도 도와드립니다."
       imageLabel="AIWORK CONTACT AGENT"
     >
       <section className="content-section">
         <div className="content-heading">
           <span>CONTACT PATH</span>
-          <h2>문의 목적을 선택하세요</h2>
+          <h2>AIWORK 제품 문의</h2>
           <p>
             아래 버튼은 이메일 앱을 엽니다. 비밀번호, API 키, 메일 앱 비밀번호,
             주민등록번호나 결제정보는 문의 내용에 입력하지 마세요.

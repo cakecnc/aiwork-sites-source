@@ -744,3 +744,78 @@ td {
     text-decoration: none;
   }
 }
+.dev-inquiry {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--pad);
+  margin: 0 auto 48px;
+  padding: var(--pad);
+  background: var(--white);
+  border-radius: 26px;
+  scroll-margin-top: 18px;
+}
+.dev-inquiry h2 {
+  margin: 10px 0 16px;
+}
+.dev-fields {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.dev-fields > label,
+.dev-fields [role="status"] label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.dev-fields input,
+.dev-fields textarea {
+  font-weight: 400;
+}
+.dev-fields fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.dev-fields legend {
+  padding: 0;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.dev-fields fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 7px 13px 7px 0;
+}
+.dev-fields fieldset input {
+  margin: 0;
+}
+.dev-fields small {
+  color: var(--sub);
+}
+.dev-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dev-fields [role="status"]:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  .dev-inquiry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dev-inquiry .dev-actions > * {
+    flex: auto;
+    font-size: 15px;
+    padding: 12px;
+  }
+  .dev-fields fieldset label {
+    padding-right: 9px;
+    font-size: 15px;
+  }
+}

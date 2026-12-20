@@ -26,6 +26,9 @@ export default function SiteFooter() {
         </a>
         <a href="/privacy">{ui.privacy}</a>
         <a href="/contact">{copy.nav.contact}</a>
+        <a href="/contact/#development">
+          {locale === "ko" ? "맞춤 개발 문의" : "Custom development"}
+        </a>
         <a href="/research">Research</a>
         <a href="/hashcat">Hashcat</a>
         <a href={DONATION_URL} target="_blank" rel="noopener noreferrer">
@@ -33,7 +36,7 @@ export default function SiteFooter() {
         </a>
       </div>
       <div className="routes game-links">
-        <a href="/lumi-bloom/">LUMI BLOOM · Android</a>
+        <a href="/lumi-bloom/">LUMI BLOOM · iOS &amp; Android</a>
         <a href="https://apps.apple.com/kr/app/id6848120388">App Store ↗</a>
         <a href="/lumi-bloom/ios/">
           iPhone · iPad {locale === "ko" ? "지원" : "Support"}

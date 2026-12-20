@@ -62,7 +62,11 @@ export default function SiteHeader({
     ["research", "/research", "Research"],
     ["hashcat", "/hashcat", "Hashcat"],
     ["lumi", "/lumi-bloom/", "LUMI BLOOM"],
-    ["contact", "/contact", copy.nav.contact],
+    [
+      "contact",
+      "/contact",
+      locale === "ko" ? "개발·제품 문의" : copy.nav.contact,
+    ],
   ];
   return (
     <header

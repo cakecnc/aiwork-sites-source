@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import DevelopmentInquiry from "../contact/DevelopmentInquiry";
 import {shot,labels,headings} from "../showcase/copy";
 import { ProAccessNotice, ProductDetailSections } from "./ProductEvidence";
 import { homeWorkbenchMessages } from "../home-workbench-i18n";
@@ -92,9 +93,9 @@ function getInternationalHero(
     case "contact":
       return {
         eyebrow: "CONTACT AIWORK",
-        status: copy.status.current,
-        title: copy.cta.title,
-        description: copy.payments.supportDescription,
+        status: "Email & phone",
+        title: ["Custom development", "and product inquiries"],
+        description: "Discuss software, mobile apps, websites or AIWORK products with our team.",
       };
     default:
       return {
@@ -404,6 +405,7 @@ export default function DetailPage({
 
         </header>
 
+        {active === "contact" && <DevelopmentInquiry />}
         {active === "pricing" && <ProAccessNotice />}
         {isKorean ? (
           children
