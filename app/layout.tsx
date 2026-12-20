@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./matrix-theme.css";
-import GlobalInteractions from "./components/GlobalInteractions";
+import RouteEffects from "./showcase/RouteEffects";
 import "./header-flow.css";
-import CinematicMatrix from "./components/CinematicMatrix";
 import "./cinematic-theme.css";
 import "./glow-cap.css";
 import ThemeBoot from "./theme-boot";
@@ -122,9 +121,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <SitePreferencesProvider>
-          <CinematicMatrix />
-          <GlobalInteractions />
-          <div className="aiwork-cinematic-content">{children}</div>
+          <RouteEffects>{children}</RouteEffects>
         </SitePreferencesProvider>
       </body>
     </html>

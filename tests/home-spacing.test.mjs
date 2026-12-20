@@ -7,11 +7,19 @@ const root=new URL('../',import.meta.url);
 const read=f=>fs.readFileSync(new URL(f,root),'utf8');
 const before=JSON.parse(read('qa/home-spacing-before.json'));
 const css=read('app/home-spacing.css');
-test('spacing update preserves every content string, screenshot and link',()=>{
- const original = before['app/page.tsx'];
- const current = read('app/page.tsx').replace('\n\nimport "./home-spacing.css";','').replace('import PricingPlans from "./components/PricingPlans";\n','');
- const stripPrior = s => s.replace('  PURCHASE_PRODUCTS,\n','').replace('  purchaseInquiryHref,\n','').replace(/      <section className="payment-section" id="payments">[\s\S]*?(?=      <section className="cta-section home-cta")/, '      <PricingPlans />\n\n');
- assert.equal(current, stripPrior(original), 'Only the requested pricing block may change; all other content and spacing stay intact');
+test('home presents Free with working navigation, illustration and real capture',()=>{
+ const html=read("out/index.html");
+ assert.ok(html.includes('id="showcase"'));
+ for(const path of ['download','features','how-to-use','research','hashcat','product','pricing','security','privacy','contact']){
+   assert.ok(html.includes('href="/'+path+'"'),path);
+ }
+ assert.match(html,/free-mac-b20.webp/);
+ assert.match(html,/walk.svg/);
+ assert.doesNotMatch(html,/출시 알림|공증은 준비 중|aiwork-matrix-scene|<canvas|_cc_additive_/);
+ assert.match(html,/support@aiwork.to/);
+ assert.match(html,/cakesalon.kr/);
+});
+test('detail page evidence remains unchanged',()=>{
  const evidence=read('app/components/ProductEvidence.tsx');
  assert.equal(evidence.split('?v=matrix-20261112').length-1,2);
  assert.ok(evidence.includes('ACTUAL APP · MATRIX · 2026-11-12'));
@@ -33,4 +41,16 @@ test('mobile gaps override desktop spacing and real captures do not reserve stal
  assert.match(css,/#actual-screenshots\s*\{\s*content-visibility: visible;\s*contain-intrinsic-size: none;/);
  assert.match(css,/\.home-digital-section\s*\{\s*padding-bottom: 24px;/);
  assert.match(css,/--product-evidence-padding: 24px 12px;/);
+});
+
+test('each supported locale has demo, setup, pricing and display text',async()=>{
+ const {headings,labels}=await import('../app/showcase/copy.ts');
+ const {supportedLocales}=await import('../app/i18n.ts');
+ for(const locale of supportedLocales){
+   assert.ok(headings[locale].title);
+   assert.deepEqual(Object.keys(labels[locale]),Object.keys(labels.ko));
+   assert.ok(Object.values(labels[locale]).every(t=>t.trim().length>0));
+   assert.match(labels[locale].dmgtip,/Google/);
+   assert.match(labels[locale].pro,/Hashcat/);
+ }
 });

@@ -52,14 +52,13 @@ test('Free, Pro, no automatic activation, and existing separate products are cle
   assert.match(c.business,/49/);assert.match(c.smartstore,/29/);
  }
 });
-test('homepage and pricing route share one price component while Matrix assets and glow remain unchanged',()=>{
- assert.match(read('app/page.tsx'),/<PricingPlans \/>/);
+test('homepage links to the shared pricing route while Matrix assets and glow remain unchanged',()=>{
+ const home=read("app/showcase/Showcase.tsx");
+ assert.match(home,/href="\/pricing"/);
+ assert.doesNotMatch(home,/USD [0-9]/);
  assert.match(read('app/pricing/page.tsx'),/<PricingPageContent \/>/);
  assert.match(read('app/components/PricingPageContent.tsx'),/<PricingPlans page \/>/);
  assert.doesNotMatch(read('app/pricing-plans.css').replace('opacity: .65;', ''),/text-shadow|filter:|animation:|transform:|opacity:/);
- const prior=read('qa/pricing-home-before.tsx.txt');
- const expected=prior.replace('import AvailabilityNotice from "./components/AvailabilityNotice";','import AvailabilityNotice from "./components/AvailabilityNotice";\nimport PricingPlans from "./components/PricingPlans";').replace('  PURCHASE_PRODUCTS,\n','').replace('  purchaseInquiryHref,\n','').replace(/      <section className="payment-section" id="payments">[\s\S]*?(?=      <section className="cta-section home-cta")/,'      <PricingPlans />\n\n');
- assert.equal(read('app/page.tsx'),expected);
 });
 
 test('disabled PHP checkout catalog and pricing metadata match the approved displayed totals',()=>{

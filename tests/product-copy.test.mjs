@@ -35,7 +35,10 @@ test('consent, limited imports, local credential storage and unreleased capabili
  assert.match(ko,/실제 앱 캡처 아님/);assert.match(en,/not an actual app screenshot/);
 });
 test('homepage cards are no longer marked planned, pricing links and legal identifiers stay outside the copy change',()=>{
- const page=read('app/page.tsx');assert.match(page,/\["LOCAL BUILD", "OPT-IN", "LOCAL BUILD"\]/);assert.doesNotMatch(page,/\["AVAILABLE", "CONNECT", "PLANNED"\]/);
+ const page=read("app/showcase/Showcase.tsx");
+ assert.match(page,/className="download-link" href="\/download"/);
+ assert.match(read("app/showcase/copy.ts"),/AI 모델 별도 연결/);
+ assert.doesNotMatch(page,/출시 준비|출시 알림/);
  const layout=read('app/layout.tsx');assert.match(layout,/일반 공개 다운로드|공개 출시|공개 배포|출시 준비/);assert.match(layout,/https:\/\/aiwork\.to/);
  assert.ok(productCopyFiles.includes('app/i18n.ts'));
  // Compare every byte except the approved support address against the original snapshot.
