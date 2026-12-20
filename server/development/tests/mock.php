@@ -19,7 +19,7 @@ function expect($actual,$expected,$name) {
     if ($actual!==$expected) throw new RuntimeException($name.' expected '.json_encode($expected).' got '.json_encode($actual));
     $check++;
 }
-$run=fn(array $v=[],array $h=[],int $time=100000,?string $raw=null)=>handleInquiry($h+$headers,$raw??json_encode($v+$input),$db,$secret,$spy,$time);
+$run=fn(array $v=[],array $h=[],int $time=100000,?string $raw=null)=>handleInquiry($h+$headers,$raw??json_encode($v+$input, JSON_UNESCAPED_UNICODE),$db,$secret,$spy,$time);
 foreach (['program'=>'프로그램','app'=>'앱','web'=>'웹사이트','ai'=>'AI 코드 수정·완성','maintenance'=>'기능 개선·유지보수','launch'=>'출시·배포 지원'] as $i=>$label) {
     $index=count($calls);
     $v=['kind'=>$i]+$key($index);
@@ -57,4 +57,26 @@ expect($run($key(16),['HTTP_HOST'=>'www.aiwork.to','HTTP_ORIGIN'=>'https://www.a
 expect((int)$db->query('SELECT COUNT(*) FROM requests')->fetchColumn(),2,'expiry');
 $rows=json_encode($db->query('SELECT * FROM requests')->fetchAll());
 foreach (['192.0.2.1','@','140ec82c','\ubaa8\uc758'] as $needle) expect(str_contains($rows,$needle),false,'ledger privacy');
+foreach (['product'=>'제품·출시 문의','business'=>'도입 상담','purchase'=>'구매 문의'] as $kind=>$title) {
+    $before=count($calls);
+    $text=$kind==='purchase' ? str_repeat('한',2000) : $input['message'];
+    $case=['kind'=>$kind,'message'=>$text]+$key(100+$before);
+    if ($kind==='purchase') $case+=['product'=>'business','name'=>'테스트','company'=>'예시'];
+    expect($run($case,[],200000),200,'support accepted');
+    expect($run($case,[],200000),200,'support duplicate');
+    expect(count($calls),$before+1,'support sent once');
+    [$to,$subject,$body,$headersOut]=$calls[$before];
+    expect($to,'support@aiwork.to','fixed destination');
+    expect($headersOut['Reply-To'],$input['email'],'reply address');
+    expect(base64_decode(substr($subject,10,-2)),'[AIWORK] '.$title,'support subject');
+    expect(str_contains(base64_decode($body),$text),true,'support message');
+    if ($kind==='purchase') {
+        expect(str_contains(base64_decode($body),"관심 상품 · AIWORK Business\n이름 · 테스트\n회사명 · 예시"),true,'purchase details');
+        foreach ([['name'=>' '],['name'=>'A'],['company'=>str_repeat('x',101)],['product'=>'other'],['message'=>str_repeat('x',2001)]] as $bad)
+            expect($run($bad+$case,[],200000),422,'purchase validation');
+    }
+}
+expect($run(['kind'=>'product','consent'=>false],[],200000),422,'support consent');
+expect($run(['kind'=>'purchase','message'=>'상품과 이름이 없는 요청입니다.'],[],200000),422,'missing fields');
+expect($run(['kind'=>'business','website'=>'spam'],[],200000),422,'business honeypot');
 echo "$check checks passed. Injected callback only. No outbound connection.\n";

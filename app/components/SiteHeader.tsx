@@ -69,7 +69,7 @@ export default function SiteHeader({
     ["lumi", "/lumi-bloom/", "LUMI BLOOM"],
     [
       "contact",
-      locale === "ko" ? "/contact/#support" : "/contact",
+      "/contact/#support",
       locale === "ko" ? "고객지원" : copy.nav.contact,
     ],
   ];

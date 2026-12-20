@@ -15,8 +15,8 @@ export const metadata: Metadata = pageMetadata(
   "AIWORK Browser의 현재 탭 수집, 로컬 저장, Google Drive appDataFolder 사용과 삭제·철회 절차를 설명합니다.",
 );
 
-const policyVersion = "2026-07-28";
-const effectiveDate = "2026-07-28";
+const policyVersion = "2026-12-20";
+const effectiveDate = "2026-12-20";
 
 export default function PrivacyPolicy() {
   return (
@@ -248,20 +248,15 @@ export default function PrivacyPolicy() {
               추적 쿠키나 분석 도구를 사용하지 않습니다. 다만 Sites와 Cloudflare
               호스팅 플랫폼은 서비스 보호와 봇 방지를 위해 <code>__cf_bm</code> 같은
               필수 보안 쿠키를 설정할 수 있습니다. 이 쿠키는 AIWORK의 광고,
-              사용자 프로파일링 또는 행동 분석에 사용되지 않습니다. 구매 문의 폼은
-              이름·이메일·회사명(선택)·문의 내용을 접수와 회신 목적으로 처리합니다.
-              원문 개인정보는 데이터베이스에 저장하지 않고 발송 시점에만 메일로
-              전달하며, 데이터베이스에는 HMAC 처리한 이메일·IP, 상품, 동의 버전,
-              발송 상태를 보안·중복 방지 목적으로 90일 만료값과 함께 보관합니다.
-              만료 자료는 문의 폼 조회 또는 접수 시 삭제되므로, 이후 사이트 접근이
-              없으면 다음 접근이나 서비스 자료 삭제 시점까지 남을 수 있습니다.
-              자동 발송은 Cloudflare Turnstile 검증과 Resend 발신 도메인 인증이
-              완료된 경우에만 활성화됩니다. Turnstile은 봇 방지를 위해 토큰·IP·
-              요청 기술정보를 처리합니다. Resend는 운영자 전달을 위해 이름·회사명·
-              이메일·문의 원문을, 구매자 확인 메일을 위해 이름·이메일·상품을
-              처리합니다. 운영자에게 전달된 문의는 Daum 스마트워크 사서함에
-              보관되며, 답변 완료 후 운영 정책과 각 서비스의 개인정보처리방침에
-              따라 삭제됩니다.
+              사용자 프로파일링 또는 행동 분석에 사용되지 않습니다. 개발 의뢰와 제품 문의는
+              답변을 위해 회신 이메일, 문의 유형과 내용, 선택한 일정 및 추가 정보를
+              처리합니다. 구매 문의에는 관심 상품, 이름과 회사명(선택)이 포함됩니다.
+              Google Apps Script와 Gmail을 통해 Daum 스마트워크의 운영자 사서함으로
+              전달합니다. 사이트의 중복 방지 기록에는 원문 대신 요청 번호, IP 주소와
+              문의 내용을 각각 비밀키로 변환한 값, 접수 시각과 상태를 저장합니다.
+              24시간이 지난 기록은 다음 유효한 접수 요청 시 정리합니다.
+              이메일로 전달된 문의는 답변 완료 후 운영 정책과 각 서비스의
+              개인정보처리방침에 따라 삭제됩니다.
             </p>
           </div>
         </section>
@@ -321,11 +316,13 @@ export default function PrivacyPolicy() {
               <code>__cf_bm</code>.
             </li>
             <li>
-              The Korean purchase-inquiry form uses Cloudflare Turnstile for
-              bot checks and Resend to deliver the full inquiry to AIWORK and
-              send a confirmation. The form does not store raw inquiry text in
-              D1; HMAC-protected abuse and delivery metadata carries a 90-day
-              expiry and is removed on the next form access after expiry.
+              Development and product inquiries include your reply email, topic,
+              message and optional details. Purchase inquiries also include the
+              product, name and optional company. Google Apps Script and Gmail
+              forward them to our Daum Smart Work inbox. The website keeps
+              keyed hashes of request IDs, IP addresses and inquiry data, plus
+              timestamps and status. Records older than 24 hours are cleared
+              on the next valid submission.
             </li>
             <li>
               You can delete individual Drive records, disconnect Drive,

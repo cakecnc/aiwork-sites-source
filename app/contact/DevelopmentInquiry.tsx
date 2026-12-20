@@ -2,9 +2,39 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSitePreferences } from "../preferences";
-import { SUPPORT_EMAIL } from "../site-config";
+import PurchaseFields from "../components/PurchaseInquiryForm";
+import { PURCHASE_PRODUCTS, SUPPORT_EMAIL } from "../site-config";
 
-const options = [
+const supportOptions = [
+  {
+    id: "product",
+    ko: "제품·출시 문의",
+    en: "Products & releases",
+    hint: [
+      "예시) AIWORK Browser를 사용할 수 있는 운영체제와 출시 일정을 알고 싶습니다.",
+      "Which operating systems does AIWORK Browser support?",
+    ],
+  },
+  {
+    id: "business",
+    ko: "도입 상담",
+    en: "Business adoption",
+    hint: [
+      "예시) 팀에서 사용하는 주문 관리 도구와 연동할 수 있나요?",
+      "Can we integrate AIWORK with our order management system?",
+    ],
+  },
+  {
+    id: "purchase",
+    ko: "구매 문의",
+    en: "Purchase",
+    hint: [
+      "예시) 5명이 사용할 때 비용과 구매 절차를 알고 싶습니다.",
+      "How much would it cost for five people?",
+    ],
+  },
+];
+const developmentOptions = [
   {
     id: "program",
     ko: "프로그램",
@@ -61,7 +91,7 @@ const options = [
   },
 ];
 
-const aiIndex = options.findIndex((option) => option.id === "ai");
+const aiIndex = developmentOptions.findIndex((option) => option.id === "ai");
 const extra = [
   ["tool", "사용한 AI 도구", "AI tool", "ChatGPT, Cursor, Claude…"],
   ["progress", "현재 개발 단계", "Current stage", ""],
@@ -75,28 +105,10 @@ const extra = [
   ["budget", "예상 예산", "Budget", ""],
 ] as const;
 const endpoint = "/contact/submit/index.php";
-export default function DevelopmentInquiry() {
-  const { locale } = useSitePreferences();
-  const ko = locale === "ko";
-  const [selected, select] = useState(0);
-  const [state, setState] = useState<
-    "ready" | "busy" | "accepted" | "failed" | "limit" | "uncertain"
-  >("ready");
-  const lock = useRef(false);
-  const last = useRef({ data: "", key: "" });
+export default function InquiryForms() {
   const [available, enable] = useState<boolean | null>(null);
-  const [ticket, setTicket] = useState("");
-  const item = options[selected];
-  const ai = item.id === "ai";
+  const [attempt, retry] = useState(0);
   useEffect(() => {
-    const sync = () => {
-      if (location.hash === "#ai-code" && !lock.current) {
-        select(aiIndex);
-        setState("ready");
-      }
-    };
-    sync();
-    window.addEventListener("hashchange", sync);
     const abort = new AbortController();
     const timer = setTimeout(() => {
       abort.abort();
@@ -116,14 +128,64 @@ export default function DevelopmentInquiry() {
       .finally(() => clearTimeout(timer));
     return () => {
       clearTimeout(timer);
-      window.removeEventListener("hashchange", sync);
       abort.abort();
     };
-  }, []);
+  }, [attempt]);
+  function reconnect() {
+    enable(null);
+    retry((n) => n + 1);
+  }
+  return (
+    <>
+      <InquiryForm available={available} reconnect={reconnect} />
+      <InquiryForm product available={available} reconnect={reconnect} />
+    </>
+  );
+}
+
+function InquiryForm({
+  product = false,
+  available,
+  reconnect,
+}: {
+  product?: boolean;
+  available: boolean | null;
+  reconnect: () => void;
+}) {
+  const options = product ? supportOptions : developmentOptions;
+  const titleId = product ? "support-title" : "dev-title";
+  const { locale } = useSitePreferences();
+  const ko = locale === "ko";
+  const [selected, select] = useState(0);
+  const [state, setState] = useState<
+    "ready" | "busy" | "accepted" | "failed" | "limit" | "uncertain"
+  >("ready");
+  const lock = useRef(false);
+  const last = useRef({ data: "", key: "" });
+  const [ticket, setTicket] = useState("");
+  const item = options[selected];
+  const ai = item.id === "ai";
+  const purchase = item.id === "purchase";
+  const maxLength = purchase ? 2000 : 440;
+  useEffect(() => {
+    const sync = () => {
+      if (lock.current) return;
+      if (product && location.hash === "#purchase-inquiry") {
+        select(supportOptions.findIndex((o) => o.id === "purchase"));
+        setState("ready");
+      } else if (!product && location.hash === "#ai-code") {
+        select(aiIndex);
+        setState("ready");
+      }
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [product]);
   const busy = state === "busy";
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (lock.current || available === null) return;
+    if (lock.current || !available) return;
     const form = e.currentTarget;
     const fields = new FormData(form);
     const read = (name: string) => String(fields.get(name) ?? "").trim();
@@ -132,32 +194,30 @@ export default function DevelopmentInquiry() {
           .filter(([name]) => read(name))
           .map(([name, label]) => label + " · " + read(name))
       : [];
+    if (purchase) {
+      const chosen = PURCHASE_PRODUCTS.find((p) => p.id === read("product"));
+      if (!chosen || read("name").length < 2) {
+        setState("failed");
+        return;
+      }
+    }
     const data = {
       kind: item.id,
+      ...(purchase
+        ? {
+            product: read("product"),
+            name: read("name"),
+            company: read("company"),
+          }
+        : {}),
       message: [read("message"), ...details].join("\n"),
       schedule: read("schedule"),
       email: read("email"),
       website: read("website"),
       consent: fields.has("consent"),
     };
-    if (read("message").length < 10) {
+    if (read("message").length < 10 || read("message").length > maxLength) {
       setState("failed");
-      return;
-    }
-    if (!available) {
-      const body = [
-        "회신 이메일 · " + data.email,
-        "희망 일정 · " + data.schedule,
-        "",
-        data.message,
-      ].join("\r\n");
-      window.location.href =
-        "mailto:" +
-        SUPPORT_EMAIL +
-        "?subject=" +
-        encodeURIComponent("[AIWORK] " + item.ko + " 문의") +
-        "&body=" +
-        encodeURIComponent(body);
       return;
     }
     lock.current = true;
@@ -196,7 +256,7 @@ export default function DevelopmentInquiry() {
       }
       setTicket(result.ticket);
       form.reset();
-      select(location.hash === "#ai-code" ? aiIndex : 0);
+      if (!product) select(location.hash === "#ai-code" ? aiIndex : 0);
       last.current = { data: "", key: "" };
       setState("accepted");
     } catch {
@@ -212,9 +272,13 @@ export default function DevelopmentInquiry() {
     accepted: ko
       ? "접수했습니다. 문의 번호 " + ticket
       : "Inquiry received. Reference " + ticket,
-    failed: ko
-      ? "회신 이메일과 문의 내용(10자 이상), 동의를 확인해 주세요."
-      : "Check your email, details (at least 10 characters) and consent.",
+    failed: purchase
+      ? ko
+        ? "이름(2자 이상), 회신 이메일, 문의 내용과 동의를 확인해 주세요."
+        : "Check your name, email, message and consent."
+      : ko
+        ? "회신 이메일과 문의 내용(10~440자), 동의를 확인해 주세요."
+        : "Check your email, details (10–440 characters) and consent.",
     limit: ko ? "잠시 후 다시 시도해 주세요." : "Please try again later.",
     uncertain: ko
       ? "접수 여부를 확인하지 못했습니다. 입력한 내용을 유지했습니다. 같은 내용으로 다시 확인하거나 전화로 문의해 주세요."
@@ -223,30 +287,53 @@ export default function DevelopmentInquiry() {
   return (
     <section
       className="dev-inquiry"
-      id="development"
-      aria-labelledby="dev-title"
+      id={product ? "support" : "development"}
+      aria-labelledby={titleId}
       lang={ko ? "ko" : "en"}
       dir="ltr"
     >
-      <div id="ai-code">
-        <span className="section-kicker">
-          {ko ? "개발 의뢰" : "Development"}
-        </span>
-        <h2 id="dev-title">
-          {ko ? "어떤 도움이 필요하신가요?" : "How can we help?"}
-        </h2>
-        <p>
-          {ko
-            ? "AI로 만든 앱, 프로그램, 웹사이트가 원하는 대로 작동하지 않나요? 기존 코드를 검토해 오류를 바로잡고 필요한 기능을 추가해 출시까지 도와드립니다."
-            : "We build new software and websites, fix AI-generated code and help you launch. Tell us where you got stuck."}
-        </p>
-        <p>
-          <strong>{ko ? "AI 코드 수정·완성" : "AI code repair"}</strong>
-          <br />
-          {ko
-            ? "만들고 있는 기능과 막힌 부분을 알려주세요. 소스코드가 없어도 현재 상황부터 상담할 수 있습니다."
-            : "Describe what you built and where you got stuck. You can start without sharing your code."}
-        </p>
+      <div id={product ? "purchase-inquiry" : "ai-code"}>
+        {product ? (
+          <>
+            <span className="section-kicker">AIWORK SUPPORT</span>
+            <h2 id={titleId}>
+              {ko ? "AIWORK 제품 문의" : "AIWORK product support"}
+            </h2>
+            <p>
+              {ko
+                ? "제품과 출시 일정, 도입 환경이나 구매 절차를 문의하세요. 입력하신 이메일로 답변드립니다."
+                : "Ask about releases, deployment or buying AIWORK. We’ll reply by email."}
+            </p>
+            {purchase && (
+              <p>
+                {ko
+                  ? "구매 문의를 접수해도 주문이나 결제가 진행되지 않습니다."
+                  : "This inquiry does not place an order or start a payment."}
+              </p>
+            )}
+          </>
+        ) : (
+          <>
+            <span className="section-kicker">
+              {ko ? "개발 의뢰" : "Development"}
+            </span>
+            <h2 id={titleId}>
+              {ko ? "어떤 도움이 필요하신가요?" : "How can we help?"}
+            </h2>
+            <p>
+              {ko
+                ? "AI로 만든 앱, 프로그램, 웹사이트가 원하는 대로 작동하지 않나요? 기존 코드를 검토해 오류를 바로잡고 필요한 기능을 추가해 출시까지 도와드립니다."
+                : "We build new software and websites, fix AI-generated code and help you launch. Tell us where you got stuck."}
+            </p>
+            <p>
+              <strong>{ko ? "AI 코드 수정·완성" : "AI code repair"}</strong>
+              <br />
+              {ko
+                ? "만들고 있는 기능과 막힌 부분을 알려주세요. 소스코드가 없어도 현재 상황부터 상담할 수 있습니다."
+                : "Describe what you built and where you got stuck. You can start without sharing your code."}
+            </p>
+          </>
+        )}
         <p>{SUPPORT_EMAIL}</p>
         <p>
           <a href="tel:+82806647077">+82-80-664-7077</a>
@@ -270,16 +357,30 @@ export default function DevelopmentInquiry() {
           tabIndex={-1}
         />
         <fieldset disabled={busy}>
-          <legend>{ko ? "의뢰 분야" : "Project type"}</legend>
+          <legend>
+            {product
+              ? ko
+                ? "문의 유형"
+                : "Inquiry type"
+              : ko
+                ? "의뢰 분야"
+                : "Project type"}
+          </legend>
           {options.map((o, i) => (
             <label key={o.en} className={i === selected ? "chosen" : undefined}>
               <input
                 type="radio"
-                name="development-type"
+                name={product ? "support-type" : "development-type"}
                 checked={i === selected}
                 onChange={() => {
                   select(i);
-                  if (location.hash === "#ai-code" && i !== aiIndex)
+                  if (product)
+                    history.replaceState(
+                      history.state,
+                      "",
+                      o.id === "purchase" ? "#purchase-inquiry" : "#support",
+                    );
+                  else if (location.hash === "#ai-code" && i !== aiIndex)
                     history.replaceState(history.state, "", "#development");
                 }}
               />
@@ -287,6 +388,7 @@ export default function DevelopmentInquiry() {
             </label>
           ))}
         </fieldset>
+        {purchase && <PurchaseFields ko={ko} busy={busy} />}
         <label>
           {ko ? "회신 이메일" : "Reply email"}
           <input
@@ -299,13 +401,19 @@ export default function DevelopmentInquiry() {
           />
         </label>
         <label>
-          {ko ? "필요한 기능과 사용 환경" : "Project details"}
+          {product
+            ? ko
+              ? "문의 내용"
+              : "Your question"
+            : ko
+              ? "필요한 기능과 사용 환경"
+              : "Project details"}
           <textarea
             name="message"
             required
             disabled={busy}
             minLength={10}
-            maxLength={440}
+            maxLength={maxLength}
             rows={5}
 
             placeholder={item.hint[ko ? 0 : 1]}
@@ -345,8 +453,8 @@ export default function DevelopmentInquiry() {
         </label>
         <small>
           {ko
-            ? "10~440자로 작성해 주세요. 비밀번호·API 키·고객 정보와 비공개 링크는 적지 마세요."
-            : "Use 10–440 characters. Leave out passwords and customer data."}
+            ? `10~${maxLength}자로 작성해 주세요. 비밀번호·API 키·고객 정보와 비공개 링크는 적지 마세요.`
+            : `Use 10–${maxLength} characters. Leave out passwords and customer data.`}
         </small>
         <label
           style={{ display: "flex", alignItems: "flex-start", fontWeight: 400 }}
@@ -356,27 +464,37 @@ export default function DevelopmentInquiry() {
             ? "문의 확인과 답변을 위해 이메일과 작성 내용을 수집하고 이용하는 데 동의합니다. (필수)"
             : "I agree to the use of my email and inquiry details to process and reply to my request. (Required)"}
         </label>
-        {available === false && (
+        {product && (
           <small>
+            <a href="/privacy">{ko ? "개인정보처리방침" : "Privacy policy"}</a>
+          </small>
+        )}
+        {available === false && (
+          <small role="alert">
             {ko
-              ? "현재 이메일 상담을 이용할 수 있습니다. 메일 앱에서 보내기를 눌러야 접수됩니다."
-              : "Send the draft in your email app to complete your inquiry."}
+              ? "온라인 접수 연결을 확인하지 못했습니다. 잠시 후 다시 연결해 주세요."
+              : "Online support is unavailable. Reconnect in a moment."}
           </small>
         )}
         <div className="dev-actions">
-          <button
-            type="submit"
-            className="primary-button"
-            disabled={busy || available === null}
-          >
-            {available === null
-              ? ko
-                ? "접수 방법 확인 중…"
-                : "Checking availability…"
-              : !available
+          {available === false ? (
+            <button
+              type="button"
+              className="primary-button"
+              onClick={reconnect}
+            >
+              {ko ? "다시 연결" : "Reconnect"}
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="primary-button"
+              disabled={busy || available === null}
+            >
+              {available === null
                 ? ko
-                  ? "문의 메일 작성"
-                  : "Compose email"
+                  ? "접수 방법 확인 중…"
+                  : "Checking availability…"
                 : busy
                   ? status
                   : state === "uncertain"
@@ -384,9 +502,14 @@ export default function DevelopmentInquiry() {
                       ? "접수 다시 확인"
                       : "Check again"
                     : ko
-                      ? "개발 문의 접수"
-                      : "Submit inquiry"}
-          </button>
+                      ? product
+                        ? "제품 문의 접수"
+                        : "개발 문의 접수"
+                      : product
+                        ? "Submit product inquiry"
+                        : "Submit inquiry"}
+            </button>
+          )}
         </div>
         <div role="status" aria-live="polite">
           {status}
