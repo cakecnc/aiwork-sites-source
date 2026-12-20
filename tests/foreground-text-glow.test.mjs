@@ -252,36 +252,24 @@ test("prompt and native file button use AAA-contrast backing without changing no
   for (const rule of rules.filter(rule => values(rule).background)) assert.equal(values(rule).background, "#001c09");
 });
 
-test("cinematic pages retain foreground hover rules and the new home has no glow layer", () => {
+test("v3 public routes share accessible navigation and omit the retired canvas and glow layer", () => {
   const routes = walkFiles(path.join(root, "out")).filter(file => /(?:^|\/)index\.html$/.test(file));
   const expectedRoutes = ["activate/index.html", "404/index.html", "_not-found/index.html", "contact/index.html", "download/index.html", "features/index.html", "hashcat/index.html", "how-to-use/browser/index.html", "how-to-use/daum-email/index.html", "how-to-use/documents/index.html", "how-to-use/getting-started/index.html", "how-to-use/index.html", "how-to-use/web-research/index.html", "index.html", "pricing/index.html", "privacy/index.html", "product/index.html", "research/index.html", "security/index.html"];
   assert.deepEqual(routes.map(route => path.relative(path.join(root, "out"), route)).sort(), expectedRoutes.sort(), "Every expected exported route must be present");
-  const routeCoverage = [];
-  let checked = 0;
-  const uncovered = [];
   for (const route of routes) {
-    if (route === path.join(root,"out/index.html")) {
-      const landing = fs.readFileSync(route,"utf8");
-      assert.match(landing,/id="showcase"/);
-      assert.doesNotMatch(landing,/class="aiwork-cinematic-(scene|content)"/);
-      const styles = read("app/showcase/landing.css");
-      assert.match(styles,/#showcase button:focus-visible/);
-      assert.match(styles,/#showcase a:hover/);
-      continue;
+    const html=fs.readFileSync(route,"utf8");
+    assert.doesNotMatch(html, /aiwork-cinematic-(scene|content)|<canvas|favicon-company|aiwork-wink-assistant/);
+    if (route.endsWith("/activate/index.html")) continue;
+    for (const token of ['class="site-brand"', 'id="theme"', 'id="site-footer"', 'href="/lumi-bloom/"', 'href="/research"', 'href="/hashcat"', 'src="/images/aiwork-b20-128.png"', 'href="/images/aiwork-b20-128.png"']) {
+      assert.ok(html.includes(token),route+" missing "+token);
     }
-    const beforeRoute = checked;
-    const document = parseHtml(fs.readFileSync(route, "utf8"));
-    for (const copy of descendants(document).filter(item => item.text.trim() && [item, ...ancestors(item)].some(parent => parent.attrs.class?.split(/\s+/).includes("aiwork-cinematic-content")))) {
-      const lineage = [copy, ...ancestors(copy)];
-      if (lineage.some(item => ["head","script","style","title"].includes(item.tag) || Object.hasOwn(item.attrs, "hidden") || Object.hasOwn(item.attrs, "inert") || Object.hasOwn(item.attrs, "disabled") || item.attrs["aria-disabled"] === "true" || item.attrs.class === "honeypot")) continue;
-      hovered(copy);
-      checked++;
-      if (!targets(copy) && !existingControl(copy)) uncovered.push({ route: path.relative(root, route), tag: copy.tag, class: copy.attrs.class, text: copy.text.trim().slice(0, 50) });
-    }
-    routeCoverage.push({ route: path.relative(path.join(root, "out"), route), textParents: checked - beforeRoute });
   }
-  assert.deepEqual(uncovered, []);
-  assert.equal(routeCoverage.length, expectedRoutes.length-1);
-  for (const coverage of routeCoverage) assert.ok(coverage.textParents > 0, `No foreground text checked for ${coverage.route}`);
-  console.log(`Foreground selector coverage: ${checked} direct text parents across ${routeCoverage.length} cinematic route files.`);
+  const home=read("out/index.html");
+  assert.match(home,/id="showcase"/);
+  assert.doesNotMatch(home,/<figcaption|id="(turn|degree|bar|moved)"|올려서 복귀|예시로 돌아가기|크게 보기/);
+  assert.match(home,/class="play"/);
+  const styles=read("app/showcase/landing.css");
+  assert.match(styles,/#showcase button:focus-visible/);
+  assert.match(styles,/#showcase a:hover/);
+  assert.match(read("app/site-v3.css"),/prefers-color-scheme: dark/);
 });

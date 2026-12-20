@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useSitePreferences } from "../preferences";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { researchCopy, researchPricingCopy, type ResearchLanguage, type ResearchTranslation } from "./research-i18n";
-import "./research.css";
+
 
 const researchSourceNotice: Record<ResearchLanguage, string> = {
   ko: "조회 시 입력한 제품명과 설명은 C&C의 Cake Salon 네이버 검색 연결을 통해 처리됩니다. 제품 사진은 전송하지 않습니다.",
@@ -89,7 +89,8 @@ function RatioCard({ title, evidence, query, note, directUrl, onRetry, copy }: {
 }
 
 export default function ResearchPage() {
-  const [language, setLanguage] = useState<ResearchLanguage>("ko");
+  const { locale: preference } = useSitePreferences();
+  const language: ResearchLanguage = preference === "zh-CN" ? "zh" : preference === "ko" || preference === "ja" ? preference : "en";
   const [inputs, setInputs] = useState(initialInputs);
   const [previewUrl, setPreviewUrl] = useState("");
   const [reportInputs, setReportInputs] = useState<Inputs | null>(null);
@@ -134,12 +135,8 @@ export default function ResearchPage() {
   const naverSearch = (where: string) => `https://search.naver.com/search.naver?where=${where}&query=`;
   const retrievedAt = data?.retrievedAt ? new Date(data.retrievedAt).toLocaleString(locale) : t.report.noResult;
 
-  return <><SiteHeader active="research" /><main id="main-content" className="research-page" lang={t.htmlLang}>
+  return <><SiteHeader active="research" /><main id="main-content" className="research-page" lang={t.htmlLang} dir="ltr">
     <header className="research-hero">
-      <div className="research-topbar">
-        <Link href="/" className="research-brand" aria-label="C&C Corporation"><img src="/cnc-logo-transparent.png?v=white-20261102" alt="C&C Corporation" width="1744" height="901" /></Link>
-        <div className="research-language"><select value={language} aria-label={t.hero.language} onChange={(event) => setLanguage(event.target.value as ResearchLanguage)}>{(Object.keys(researchCopy) as ResearchLanguage[]).map((code) => <option key={code} value={code}>{researchCopy[code].name}</option>)}</select></div>
-      </div>
       <span className="research-kicker">{t.hero.kicker}</span>
       <h1>{t.hero.title}</h1>
       <p>{t.hero.intro}</p>

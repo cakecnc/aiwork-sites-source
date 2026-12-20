@@ -12,7 +12,9 @@ const before=rules(original),after=rules(cap);
 test('the 70 percent cap preserves all six original target scopes and input media gates',()=>{
  assert.equal(after.length,6);assert.equal(after.length,before.length);
  after.forEach((r,i)=>{assert.equal(r.selector,before[i].selector);assert.equal(r.parent.params,before[i].parent.params);});
- const layout=read('app/layout.tsx');assert.ok(layout.indexOf('import "./glow-cap.css"')>layout.indexOf('import "./cinematic-theme.css"'));
+ const layout=read("app/layout.tsx");
+ assert.ok(layout.includes('import "./site-v3.css"'));
+ assert.doesNotMatch(layout,/glow-cap|matrix-theme|cinematic-theme|RouteEffects/);
 });
 test('every luminous layer is exactly 70 percent of its previous alpha; black outlines are preserved',()=>{
  after.forEach((r,i)=>{const old=before[i].nodes.filter(n=>n.type==='decl');const next=r.nodes.filter(n=>n.type==='decl');assert.equal(next.length,old.length);

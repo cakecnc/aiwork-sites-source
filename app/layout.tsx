@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import "./matrix-theme.css";
-import RouteEffects from "./showcase/RouteEffects";
-import "./header-flow.css";
-import "./cinematic-theme.css";
-import "./glow-cap.css";
+import "./site-v3.css";
 import ThemeBoot from "./theme-boot";
 import { SitePreferencesProvider } from "./preferences";
 import { SUPPORT_EMAIL } from "./site-config";
@@ -27,7 +22,7 @@ export const metadata: Metadata = {
   applicationName: "AIWORK",
   title: "AIWORK Browser | 웹 탐색과 AI 대화를 한 화면에서",
   description:
-    "macOS에서 실행을 확인한 AIWORK Browser 개발 빌드. 독립 브라우저, NetGhost 프로필, 지원 데이터 가져오기와 선택형 Ollama 대화의 현재 구현·연결 조건·출시 준비 상태를 안내합니다.",
+    "Mac용 AIWORK Browser Free의 웹 탐색, AI 대화, 설치 방법과 이용 조건을 확인하세요.",
   alternates: {
     canonical: "/",
   },
@@ -38,15 +33,15 @@ export const metadata: Metadata = {
     siteName: "AIWORK",
     title: "AIWORK Browser | 독립 브라우저와 선택형 AI 대화",
     description:
-      "macOS에서 실행을 확인한 AIWORK Browser 개발 빌드. 독립 브라우저, NetGhost 프로필, 지원 데이터 가져오기와 선택형 Ollama 대화의 현재 구현·연결 조건·출시 준비 상태를 안내합니다.",
-    images: ["/images/aiwork-wink-assistant-512.png"],
+      "Mac용 AIWORK Browser Free의 웹 탐색, AI 대화, 설치 방법과 이용 조건을 확인하세요.",
+    images: ["/images/aiwork-b20-512.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "AIWORK Browser | 웹 탐색과 AI 대화를 한 화면에서",
     description:
-      "macOS에서 실행을 확인한 AIWORK Browser 개발 빌드. 독립 브라우저, NetGhost 프로필, 지원 데이터 가져오기와 선택형 Ollama 대화의 현재 구현·연결 조건·출시 준비 상태를 안내합니다.",
-    images: ["/images/aiwork-wink-assistant-512.png"],
+      "Mac용 AIWORK Browser Free의 웹 탐색, AI 대화, 설치 방법과 이용 조건을 확인하세요.",
+    images: ["/images/aiwork-b20-512.png"],
   },
   robots: {
     index: true,
@@ -54,19 +49,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [
-      {
-        url: "/favicon-company-rounded-v2.png",
-        type: "image/png",
-        sizes: "256x256",
-      },
-      {
-        url: "/favicon-company-rounded-v2.ico",
-        type: "image/x-icon",
-      },
-    ],
-    shortcut: "/favicon-company-rounded-v2.png",
-    apple: "/images/aiwork-wink-assistant-192.png",
+    icon: "/images/aiwork-b20-128.png", shortcut: "/images/aiwork-b20-128.png", apple: "/images/aiwork-b20-192.png",
   },
 };
 
@@ -121,7 +104,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <SitePreferencesProvider>
-          <RouteEffects>{children}</RouteEffects>
+          {children}
         </SitePreferencesProvider>
       </body>
     </html>

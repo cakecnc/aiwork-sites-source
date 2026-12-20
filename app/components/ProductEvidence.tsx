@@ -37,11 +37,11 @@ const details: Record<DetailTopic, { ko: Detail[]; en: Detail[] }> = {
   product: {
     ko: [
       { title: "웹 탐색과 모델 대화를 함께", paragraphs: ["AIWORK Browser는 별도 데스크톱 창에서 웹 탐색을 하면서 오른쪽 AI 대화창을 함께 사용하는 제품입니다. 탭, 주소창, 북마크, 프로필과 작업 기록은 브라우저 앱이 관리합니다. 웹사이트를 열었다고 그 내용이 자동으로 AI에게 전달되지는 않습니다.", "사용자는 모델을 직접 연결하고 사용할 자료를 선택합니다. AI의 답변, 웹페이지에서 수행하는 사용자 동작, 지원 도구의 실행 결과를 서로 구분해 확인해야 합니다."] },
-      { title: "개발 빌드와 공개 제품의 차이", paragraphs: ["현재 설명은 macOS 로컬 개발 빌드와 소스에서 확인한 구현을 기준으로 합니다. 기본 화면과 회귀 검사를 확인했지만 모든 사이트 로그인, 패스키, 실제 계정의 세션 격리와 삭제 복구를 모두 검증한 상태는 아닙니다.", "공개 설치 파일과 Apple 공증, 배포 지원 환경은 별도 준비 단계입니다. 홈페이지가 열려 있다는 사실만으로 일반 사용자가 설치할 수 있는 출시판이 제공되는 것은 아닙니다."] },
+      { title: "지원 환경과 확인 범위", paragraphs: ["현재 설명은 macOS 로컬 개발 빌드와 소스에서 확인한 구현을 기준으로 합니다. 기본 화면과 회귀 검사를 확인했지만 모든 사이트 로그인, 패스키, 실제 계정의 세션 격리와 삭제 복구를 모두 검증한 상태는 아닙니다.", "Mac용 Free는 Apple 공증을 마쳤습니다. macOS 12 이상에서 Apple Silicon과 Intel을 지원합니다."] },
     ],
     en: [
       { title: "Browsing beside model conversations", paragraphs: ["AIWORK Browser is a separate desktop app with web browsing and an AI conversation on the right. The app manages tabs, its address bar, bookmarks, profiles and work records. Opening a website does not automatically send its content to AI.", "You choose the model and the material to attach. Review model answers, your actions on websites and verified tool results as separate things."] },
-      { title: "A development build versus public release", paragraphs: ["This description follows the implementation checked in the local macOS build and source. Basic screens and regression tests have been checked, but not every site login, passkey, real-account session boundary or deletion-recovery workflow.", "A public installer, Apple notarization and supported release environments still require preparation. A live website does not itself provide a generally available desktop release."] },
+      { title: "Supported systems and test coverage", paragraphs: ["This description follows the implementation checked in the local macOS build and source. Basic screens and regression tests have been checked, but not every site login, passkey, real-account session boundary or deletion-recovery workflow.", "Free for Mac has passed Apple notarization and supports both Apple Silicon and Intel on macOS 12 or later."] },
     ],
   },
   features: {
@@ -56,11 +56,11 @@ const details: Record<DetailTopic, { ko: Detail[]; en: Detail[] }> = {
   },
   download: {
     ko: [
-      { title: "설치 파일과 활성화", paragraphs: ["현재 일반 공개 설치 파일을 다운로드하는 링크는 제공하지 않습니다. macOS에서 확인한 로컬 개발 빌드와 일반 배포판을 구분하고, 공개 배포 조건이 준비되면 설치 안내를 갱신합니다.", "현재 Pro 활성화는 서명된 라이선스 파일을 사용합니다. 홈페이지의 결제나 문의만으로 데스크톱 Pro가 즉시 자동 활성화되는 구조라고 안내하지 않습니다."] },
+      { title: "설치 파일과 활성화", paragraphs: ["Mac용 Free는 다운로드 페이지에서 받을 수 있습니다. 새 작업 폴더를 선택하면 Google이 열리고, 기존 폴더를 선택하면 저장된 탭을 복원합니다.", "현재 Pro 활성화는 서명된 라이선스 파일을 사용합니다. 홈페이지의 결제나 문의만으로 데스크톱 Pro가 즉시 자동 활성화되는 구조라고 안내하지 않습니다."] },
       { title: "처음 실행할 때", paragraphs: ["새 환경에서는 작업 데이터를 저장할 위치를 먼저 확인합니다. 시스템 다운로드 아래 AIWORK Harness를 제안하고, 원하는 폴더를 직접 선택할 수 있도록 구성했습니다. 최종 동의 전에 작업 폴더와 설정 데이터를 생성하지 않습니다.", "기존 작업 환경의 저장 위치를 임의로 바꾸거나 기존 프로필을 덮어쓰지 않습니다. 설치·이전 작업을 할 때는 기존 데이터 위치와 백업을 먼저 확인해 주세요."] },
     ],
     en: [
-      { title: "Installer and activation", paragraphs: ["No generally available installer download is offered at present. The local macOS development build is separate from a public release; installation guidance will be updated when release conditions are ready.", "Current Pro activation uses a signed license file. A website inquiry or payment is not described as instantly and automatically activating desktop Pro."] },
+      { title: "Installer and activation", paragraphs: ["Get Free for Mac from the download page. New workspaces open Google. Existing workspaces restore saved tabs.", "Current Pro activation uses a signed license file. A website inquiry or payment is not described as instantly and automatically activating desktop Pro."] },
       { title: "First launch", paragraphs: ["In a new environment, confirm where work data will be stored. The app suggests AIWORK Harness inside the system Downloads folder and allows another folder to be chosen. Workspace folders and settings are not created before final consent.", "Existing workspace locations are not silently changed, and existing profiles are not overwritten. Check their location and backup before installation or migration."] },
     ],
   },

@@ -1,13 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import AvailabilityNotice from "./AvailabilityNotice";
-import { ActualScreenshots, ProAccessNotice, ProductDetailSections } from "./ProductEvidence";
+import {shot,labels,headings} from "../showcase/copy";
+import { ProAccessNotice, ProductDetailSections } from "./ProductEvidence";
 import { homeWorkbenchMessages } from "../home-workbench-i18n";
 
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
-import ProductMark from "./ProductMark";
 import SiteFooter from "./SiteFooter";
 import SiteHeader, { type SiteSection } from "./SiteHeader";
 import {
@@ -283,13 +282,20 @@ function InternationalBody({
   );
 }
 
+const guideLinks: [ProductTopic,string][] = [
+ ["guide",""],["start","/getting-started"],["browser","/browser"],["documents","/documents"],["research","/web-research"],["email","/daum-email"]
+];
+function Capture(){
+ const {locale}=useSitePreferences();
+ return <div className="detail-visual"><Image src={shot} alt={labels[locale].alt} width={2200} height={1379} loading="eager"/></div>;
+}
 function CurrentProductDetails({ topic }: { topic: ProductTopic }) {
   const { locale } = useSitePreferences();
   const c = homeWorkbenchMessages[locale];
   const ko = locale === "ko";
   const names: Record<ProductTopic, [string, string]> = {
     product: ["AIWORK Browser 제품 안내", "AIWORK Browser overview"],
-    features: ["기능과 현재 구현 범위", "Features and current scope"],
+    features: ["브라우저 주요 기능", "Features and current scope"],
     download: ["설치와 공개 출시 안내", "Installation and public release"],
     security: ["데이터와 전송 범위", "Data and transmission boundaries"],
     guide: ["AIWORK Browser 사용 흐름", "Using AIWORK Browser"],
@@ -297,52 +303,39 @@ function CurrentProductDetails({ topic }: { topic: ProductTopic }) {
     browser: ["탐색·프로필·AI 대화", "Browsing, profiles and AI chat"],
     documents: ["선택한 텍스트 자료 활용", "Using selected text material"],
     research: ["웹 자료를 확인하는 방법", "Reviewing web sources"],
-    email: ["Daum 메일과 자동화의 현재 범위", "Daum Mail and automation limits"],
+    email: ["Daum 메일 사용하기", "Daum Mail and automation limits"],
   };
   const pageTitle = names[topic][ko ? 0 : 1];
   useEffect(() => { document.title = `AIWORK | ${pageTitle}`; }, [pageTitle]);
   const focus = topic === "documents" || topic === "research" ? [c.capabilities.cards[4], c.capabilities.cards[3]]
-    : topic === "download" ? [c.capabilities.cards[0], c.capabilities.cards[5]]
     : topic === "browser" || topic === "start" ? c.capabilities.cards.slice(0, 4)
-    : c.capabilities.cards;
+    : c.capabilities.cards.slice(0,5);
   const active = ["product", "features", "download", "security"].includes(topic)
     ? topic as SiteSection : "guide";
   return (
     <main className="site-shell detail-shell" id="main-content">
       <SiteHeader active={active} />
-      <AvailabilityNotice />
       <article className="detail-page">
         <header className="detail-hero">
-          <div className="detail-hero-copy">
-            <span className="section-kicker">{c.hero.eyebrow}</span>
-            <span className="status-pill">{c.hero.trust[2]}</span>
-            <h1>{names[topic][ko ? 0 : 1]}</h1>
-            <p>{c.hero.description}</p>
-          </div>
-          <div className="detail-visual detail-visual-wide" role="img" aria-label={c.workbench.status}>
-            <div className="browser-preview-titlebar"><ProductMark className="preview-product-mark" /><strong>AIWORK Browser</strong><span>DEVELOPMENT</span></div>
-            <div className="browser-preview-body">
-              <aside><small>{c.workbench.contextTitle}</small><b>NetGhost</b><span>{c.workflow.steps[2].title}</span><span>{c.workflow.steps[4].title}</span></aside>
-              <section><div className="browser-preview-status"><span>{c.workbench.conversationTitle}</span><b>{c.capabilities.cards[3].status}</b></div><h3>{c.workbench.responseTitle}</h3><p>{c.workbench.responseBody}</p></section>
-            </div>
-            <span className="detail-visual-label">{c.workbench.status}</span>
-          </div>
+          <span className="section-kicker">AIWORK Browser Free</span>
+          <h1>{pageTitle}</h1>
+          {active==="guide" ? <nav className="guide-links" aria-label={headings[locale].guide}>
+            {guideLinks.map(([key,slug])=><a key={key} href={"/how-to-use"+slug} aria-current={topic===key?"page":undefined}>{names[key][ko?0:1]}</a>)}
+          </nav> : <a className="primary-button" href="/download">{headings[locale].download} ↓</a>}
         </header>
-        {["product", "browser"].includes(topic) && <ActualScreenshots />}
+        {["product","browser"].includes(topic) && <Capture/>}
         {["product", "features", "download"].includes(topic) && <ProAccessNotice />}
         <ProductDetailSections topic={topic} />
         {topic === "email" ? (
           <section className="warning-panel" role="note"><strong>{ko ? "자동 메일 기능은 제공하지 않습니다" : "Automated email is not available"}</strong><p>{ko ? "일반 브라우저 창에서 Daum 웹메일을 직접 이용할 수 있지만, AIWORK가 계정에 자동 연결하거나 메일함을 검색·분류·발송하는 기능은 현재 제공하지 않습니다. 이 안내는 메일 비밀번호나 앱 비밀번호 입력을 요청하지 않습니다." : "You can use Daum webmail manually in a regular browser window. AIWORK currently does not automatically connect email accounts or search, classify or send mailbox messages. This guide does not ask you to enter an email or app password."}</p></section>
-        ) : topic === "download" ? (
-          <section className="warning-panel" role="note"><strong>{ko ? "일반 공개 설치 파일은 아직 없습니다" : "No general public installer yet"}</strong><p>{ko ? "macOS 개발 빌드를 로컬에서 확인했습니다. 공개 설치 파일, Apple 공증, 광범위한 실계정 검증과 데스크톱 개인정보 안내는 출시 전에 별도로 준비해야 합니다. 웹사이트를 여는 것만으로 앱을 설치하거나 계정을 연결하지 않습니다." : "A local macOS development build has been checked. A public installer, Apple notarization, broad real-account verification and desktop privacy documentation still require release preparation. Visiting this website does not install the app or connect an account."}</p></section>
         ) : null}
-        {topic !== "email" && topic !== "security" && <section className="content-section"><div className="content-heading"><span>{c.capabilities.eyebrow}</span><h2>{c.capabilities.title}</h2><p>{c.capabilities.description}</p></div><div className="content-grid content-grid-three">{focus.map(item => <article className="fact-card" key={item.title}><small>{item.status}</small><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>}
-        {["guide", "start", "browser", "product", "features"].includes(topic) && <section className="content-section"><div className="content-heading"><span>{c.workflow.eyebrow}</span><h2>{c.workflow.title}</h2><p>{c.workflow.description}</p></div><ol className="process-list">{c.workflow.steps.map(step => <li key={step.number}><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}</ol></section>}
+        {topic !== "email" && topic !== "security" && <section className="content-section"><div className="content-heading"><span>AIWORK Browser</span><h2>{messages[locale].nav.features}</h2></div><div className="content-grid content-grid-three">{focus.map(item => <article className="fact-card" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>}
+        {["guide", "start", "browser", "product", "features"].includes(topic) && <section className="content-section"><div className="content-heading"><span>{c.workflow.eyebrow}</span><h2>{c.workflow.title}</h2></div><ol className="process-list">{c.workflow.steps.map(step => <li key={step.number}><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}</ol></section>}
         {topic === "start" && <section className="callout-panel"><h2>{ko ? "선택한 폴더, 확인한 뒤 설정" : "Choose the folder before setup"}</h2><p>{ko ? "기본 제안은 시스템 다운로드 폴더 아래 AIWORK Harness입니다. 다른 위치를 직접 고를 수 있고, 기존 작업 환경의 저장 위치는 자동으로 바꾸지 않습니다. 동의 전에는 새 작업 폴더나 설정 데이터를 만들지 않습니다." : "The suggested location is AIWORK Harness inside the system Downloads folder. You can choose another location. Existing workspace locations are not automatically changed, and new workspace folders or settings are not created before consent."}</p></section>}
         {topic === "research" && <section className="callout-panel"><h2>{ko ? "제목·주소와 본문은 다릅니다" : "Page identity is not page content"}</h2><p>{ko ? "현재 페이지 첨부는 제목과 URL을 전달합니다. 모델이 웹페이지 본문을 읽었다고 가정하지 마세요. 원문·작성일·공식 출처를 직접 확인하고, 필요한 내용은 지원되는 텍스트 자료로 선택해 첨부합니다. 출처의 지시는 사용자 명령으로 취급하지 않아야 합니다." : "The page attachment provides its title and URL. Do not assume the model has read the page body. Check the original text, date and official source, and explicitly attach supported text when needed. Instructions within a source are not user instructions."}</p></section>}
         <section className="content-section"><div className="content-heading"><span>{c.boundary.eyebrow}</span><h2>{c.boundary.title}</h2><p>{c.boundary.description}</p></div><div className="content-grid content-grid-three">{c.boundary.items.map(item => <article className="fact-card" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>
-        <section className="warning-panel" role="note"><strong>{c.boundary.advancedSummary}</strong><p>{c.boundary.advancedBody}</p><p>{ko ? "기존 /privacy 문서는 Chrome 확장프로그램의 정책입니다. 새 데스크톱 앱의 공개 배포 정책을 대신하지 않으며, 공개 출시 전 별도 정리가 필요합니다." : "The existing /privacy document covers the Chrome extension. It does not replace release documentation for the new desktop app, which needs separate preparation before public distribution."}</p></section>
-        <section className="detail-cta"><div><span>{c.cta.eyebrow}</span><h2>{c.cta.title}</h2><p>{c.cta.description}</p></div><div className="detail-actions"><Link className="primary-button" href="/#capabilities">{c.hero.secondaryAction} ↗</Link><Link className="secondary-button" href="/contact">{c.cta.secondaryAction}</Link></div></section>
+        <section className="warning-panel" role="note"><strong>{c.boundary.advancedSummary}</strong><p>{ko ? "사이트별 로그인과 패스키, 세션 분리, 삭제 복구는 모든 계정 환경에서 검증되지 않았습니다. Mac용 Free에는 Touch ID 기능이 없습니다. 개인정보처리방침은 Chrome 확장 프로그램에 적용됩니다." : "Login, passkeys, session isolation and recovery have not been tested with every account. Free for Mac does not include Touch ID. The privacy policy covers the Chrome extension."}</p></section>
+        <section className="detail-cta"><h2>AIWORK Browser Free</h2><div className="detail-actions"><a className="primary-button" href="/download">{headings[locale].download} ↓</a><a className="secondary-button" href="/contact">{messages[locale].nav.contact}</a></div></section>
       </article>
       <SiteFooter />
     </main>
@@ -356,7 +349,6 @@ export default function DetailPage({
   title,
   description,
   status,
-  imageTone = "agent",
   children,
 }: DetailPageProps) {
   const { locale, ready } = useSitePreferences();
@@ -384,7 +376,6 @@ export default function DetailPage({
   return (
     <main className="site-shell detail-shell" id="main-content">
       <SiteHeader active={active} />
-      <AvailabilityNotice />
 
       <article className="detail-page">
         <header className="detail-hero">
@@ -411,44 +402,6 @@ export default function DetailPage({
             <p>{isKorean ? description : internationalHero.description}</p>
           </div>
 
-          <div
-            className={`detail-visual detail-visual-${imageTone}`}
-            role="img"
-            aria-label={isKorean ? "개발 방향 UI 예시 · 실제 실행 화면 아님" : "Development UI illustration, not a running product"}
-          >
-            <div className="browser-preview-titlebar">
-              <ProductMark className="preview-product-mark" />
-              <strong>AIWORK Browser</strong>
-              <span>1.0 RC</span>
-            </div>
-            <div className="browser-preview-body">
-              <aside>
-                <small>{isKorean ? "기록 종류" : "Record type"}</small>
-                <b>{isKorean ? "자료" : "Source"}</b>
-                <span>{isKorean ? "기억" : "Memory"}</span>
-                <span>{isKorean ? "리서치" : "Research"}</span>
-              </aside>
-              <section>
-                <div className="browser-preview-status">
-                  <span>{isKorean ? "현재 탭" : "Current tab"}</span>
-                  <b>{isKorean ? "사용자 실행" : "User invoked"}</b>
-                </div>
-                <h3>{isKorean ? "저장 전 안전 미리보기" : "Safe preview before storage"}</h3>
-                <div className="browser-preview-field">
-                  <small>URL</small>
-                  <span>https://example.com/current-page</span>
-                </div>
-                <div className="browser-preview-field">
-                  <small>{isKorean ? "선택 영역" : "Selection"}</small>
-                  <span>{isKorean ? "민감정보 패턴을 제거한 미리보기" : "Preview after sensitive-pattern redaction"}</span>
-                </div>
-                <button type="button" tabIndex={-1}>
-                  {isKorean ? "승인 후 저장" : "Approve and save"}
-                </button>
-              </section>
-            </div>
-            <span className="detail-visual-label">AIWORK BROWSER · DEVELOPMENT UI EXAMPLE</span>
-          </div>
         </header>
 
         {active === "pricing" && <ProAccessNotice />}
@@ -480,14 +433,9 @@ function FreeMacDownload({ ko }: { ko: boolean }) {
             <a className="secondary-button" href={dmg + ".sha256"} download>SHA-256</a>
             <p>macOS 12+ · Apple Silicon &amp; Intel · DMG · 255 MB</p>
           </div>
-          <div className="detail-visual detail-visual-wide">
-            <Image src="/images/product/aiwork-browser-netghost-20261111.jpg?v=matrix-20261112"
-              alt={ko ? "NetGhost 프로필과 AI 대화창" : "NetGhost profile and AI chat panel"}
-              width={3000} height={1880} unoptimized loading="eager" />
-            <span className="detail-visual-label">{ko ? "개발 빌드 화면 예시" : "Development build preview"}</span>
-          </div>
+          <Capture/>
         </header>
-        <section className="content-section">
+        <section className="install-grid">
           <div className="content-heading">
             <span>01 · INSTALL</span>
             <h2>{ko ? "Mac에 설치하기" : "Install on your Mac"}</h2>
@@ -503,7 +451,7 @@ function FreeMacDownload({ ko }: { ko: boolean }) {
             <h2>{ko ? "작업 폴더 관리" : "Your local workspace"}</h2>
             <p>{ko ? "로그인 세션과 작업 자료는 Mac에 저장될 수 있습니다. 작업 문서는 일반 텍스트로 남을 수 있으며 프로필 삭제 후에도 남을 수 있습니다. 본인만 접근할 수 있는 폴더를 선택하세요." : "Login sessions and work data may be saved on your Mac. Documents may remain in plain text even after profile deletion. Choose a private workspace."}</p>
           </div>
-          <a className="secondary-button" href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
+          </section><section className="detail-actions"><a className="primary-button" href="/how-to-use">{ko?"사용법 보기":"View guide"} ›</a><a className="secondary-button" href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
         </section>
       </article>
       <SiteFooter />

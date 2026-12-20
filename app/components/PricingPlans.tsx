@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSitePreferences } from "../preferences";
 import { PRO_MONTHLY_USD, PRO_TERMS, PAYPAL_CHECKOUT_URLS, proPricingCopy, type ProTermId } from "../pro-pricing";
 import { purchaseInquiryHref } from "../site-config";
-import "../pricing-plans.css";
 
 export default function PricingPlans({ page = false }: { page?: boolean }) {
   const { locale } = useSitePreferences();
@@ -22,7 +21,7 @@ export default function PricingPlans({ page = false }: { page?: boolean }) {
           <h2 className="product-name">AIWORK Free</h2>
           <div className="price"><strong><bdi dir="ltr">USD 0</bdi></strong><span>{copy.freeBilling}</span></div>
           <ul>{copy.freeFeatures.map(feature => <li key={feature}><i aria-hidden="true">✓</i>{feature}</li>)}</ul>
-          <Link className="secondary-button payment-button" href="/features/">{copy.freeAction}<span aria-hidden="true">↗</span></Link>
+          <Link className="secondary-button payment-button" href="/download">{copy.freeAction}<span aria-hidden="true">↗</span></Link>
         </article>
         <article className="price-card featured">
           <h2 className="product-name">AIWORK Pro</h2>

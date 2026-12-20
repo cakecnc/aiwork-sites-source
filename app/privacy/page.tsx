@@ -339,8 +339,8 @@ export default function PrivacyPolicy() {
           </p>
         </section>
 
-        <SiteFooter />
       </article>
+      <SiteFooter />
     </main>
   );
 }

@@ -1,10 +1,10 @@
 "use client";
-
-import { useEffect, useRef } from "react";
-import { messages, type Locale } from "../i18n";
-import { PreferenceControls, useSitePreferences } from "../preferences";
-import ProductMark from "./ProductMark";
-
+import Link from "next/link";
+import Image from "next/image";
+import { useState, useEffect, useRef } from "react";
+import { messages, localeInfo, supportedLocales, type Locale } from "../i18n";
+import { useSitePreferences } from "../preferences";
+import { headings, labels } from "../showcase/copy";
 export type SiteSection =
   | "home"
   | "product"
@@ -28,131 +28,122 @@ const guideLabels: Record<Locale, string> = {
   de: "Anleitung",
 };
 
-const navigation: Array<{
-  key: SiteSection;
-  href: string;
-}> = [
-  { key: "product", href: "/product" },
-  { key: "features", href: "/features" },
-  { key: "guide", href: "/how-to-use" },
-  { key: "security", href: "/security" },
-  { key: "research", href: "/research" },
-  { key: "hashcat", href: "/hashcat" },
-  { key: "pricing", href: "/pricing" },
-  { key: "contact", href: "/contact" },
-];
-
-function getNavigationLabel(key: SiteSection, locale: Locale) {
-  const copy = messages[locale];
-  switch (key) {
-    case "product":
-      return copy.nav.product;
-    case "features":
-      return copy.nav.features;
-    case "guide":
-      return guideLabels[locale];
-    case "security":
-      return copy.nav.security;
-    case "research":
-      return "RESEARCH";
-    case "hashcat":
-      return "HASHCAT";
-    case "pricing":
-      return copy.nav.payments;
-    case "contact":
-      return copy.nav.contact;
-    default:
-      return "AIWORK";
-  }
-}
-
 export default function SiteHeader({
-  active = "home",
-  context = "work, connected.",
+  active,
 }: {
   active?: SiteSection;
   context?: string;
 }) {
-  const { locale } = useSitePreferences();
-  const copy = messages[locale];
-  const header = useRef<HTMLElement>(null);
-
+  const { locale, setLocale } = useSitePreferences();
+  const ui = labels[locale],
+    copy = messages[locale],
+    text = headings[locale];
+  const theme = useRef<HTMLSelectElement>(null);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
-    const element = header.current;
-    if (!element) return;
-
-    const root = document.documentElement;
-    const previousHeight = root.style.getPropertyValue("--header-height");
-    let measuredHeight = "";
-    const updateHeight = () => {
-      const nextHeight = `${Math.ceil(element.getBoundingClientRect().height)}px`;
-      if (nextHeight === measuredHeight) return;
-      measuredHeight = nextHeight;
-      root.style.setProperty("--header-height", nextHeight);
-    };
-
-    // The expanded navigation can wrap when the viewport or language changes.
-    // Reserve its actual height so content and anchor targets stay visible.
-    const observer = typeof ResizeObserver === "undefined"
-      ? null
-      : new ResizeObserver(updateHeight);
-    observer?.observe(element);
-    window.addEventListener("resize", updateHeight, { passive: true });
-    updateHeight();
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", updateHeight);
-      if (root.style.getPropertyValue("--header-height") === measuredHeight) {
-        if (previousHeight) root.style.setProperty("--header-height", previousHeight);
-        else root.style.removeProperty("--header-height");
-      }
-    };
+    if (theme.current)
+      theme.current.value =
+        document.documentElement.dataset.appearance || "system";
   }, []);
-
+  function changeTheme(value: string) {
+    const root = document.documentElement;
+    if (value === "system") delete root.dataset.appearance;
+    else root.dataset.appearance = value;
+    try {
+      localStorage.setItem("aiwork-appearance", value);
+    } catch {
+      /* keep the choice for this page */
+    }
+  }
+  const items = [
+    ["product", "/product", copy.nav.product],
+    ["guide", "/how-to-use", guideLabels[locale]],
+    ["pricing", "/pricing", text.pricing],
+    ["research", "/research", "Research"],
+    ["hashcat", "/hashcat", "Hashcat"],
+    ["lumi", "/lumi-bloom/", "LUMI BLOOM"],
+    ["contact", "/contact", copy.nav.contact],
+  ];
   return (
-    <>
+    <header
+      className="site-head"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+    >
       <a className="skip-link" href="#main-content">
-        {copy.aria.skipToContent}
+        {locale === "ko" ? "본문으로 이동" : "Skip to content"}
       </a>
-      <header
-        ref={header}
-        className="topbar section-topbar unified-header"
-        data-locale={locale}
-        data-navigation="expanded"
-        data-cinematic-surface="header"
-      >
-        <a className="brand" href="/" aria-label={copy.aria.home}>
-          <ProductMark className="brand-product-mark" />
-          <span>AIWORK</span>
-          <small>{context}</small>
-        </a>
-
-        <div className="header-panel" id="aiwork-header-panel">
-          <nav
-            className="main-nav section-nav"
-            aria-label={copy.aria.mainNavigation}
+      <nav aria-label={ui.navigation}>
+        <Link
+          href="/"
+          prefetch={false}
+          className="site-brand"
+          aria-label={copy.aria.home}
+        >
+          <Image
+            alt=""
+            src="/images/aiwork-b20-128.png"
+            width={40}
+            height={40}
+            loading="eager"
+          />
+          AIWORK
+        </Link>
+        <div className="preferences">
+          <select
+            aria-label={copy.language.trigger}
+            value={locale}
+            onChange={(event) => setLocale(event.target.value as Locale)}
           >
-            {navigation.map((item) => (
-              <a
-                className={active === item.key ? "active" : ""}
-                href={item.href}
-                key={item.key}
-                aria-current={active === item.key ? "page" : undefined}
-              >
-                {getNavigationLabel(item.key, locale)}
-              </a>
+            {supportedLocales.map((code) => (
+              <option key={code} value={code}>
+                {localeInfo[code].nativeName}
+              </option>
             ))}
-          </nav>
+          </select>
 
-          <div className="header-actions">
-            <PreferenceControls />
-            <a className="install-small" href={active === "download" ? "#mac" : "/download"}>
-              {active === "download" ? (locale === "ko" ? "Mac 다운로드" : "Mac download") : copy.nav.install}
-            </a>
-          </div>
+          <select
+            id="theme"
+            aria-label={ui.theme}
+            ref={theme}
+            defaultValue="system"
+            onChange={(event) => changeTheme(event.target.value)}
+          >
+            <option value="system">{ui.system}</option>
+            <option value="light">{ui.light}</option>
+            <option value="dark">{ui.dark}</option>
+          </select>
         </div>
-      </header>
-    </>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-label={ui.navigation}
+          aria-controls="site-links"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "×" : "☰"}
+        </button>
+        <div className="site-links" id="site-links" data-open={open}>
+          {items.map(([id, href, label]) => (
+            <a
+              key={id}
+              href={href}
+              aria-current={active === id ? "page" : undefined}
+            >
+              {label}
+            </a>
+          ))}
+          <a
+            className="get-link"
+            href={active === "download" ? "#mac" : "/download"}
+            onClick={() => setOpen(false)}
+          >
+            {locale === "ko" ? "다운로드" : "Download"} ↓
+          </a>
+        </div>
+      </nav>
+    </header>
   );
 }

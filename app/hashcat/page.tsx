@@ -1,24 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useSitePreferences } from "../preferences";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { ProAccessNotice } from "../components/ProductEvidence";
 import { hashcatCopy, type HashcatLanguage } from "./hashcat-i18n";
-import "./hashcat.css";
+
 
 const official = "https://github.com/hashcat/hashcat/releases/tag/v8.0.0";
 const help = "https://github.com/cakecnc/hashcat/blob/main/docs/hashcat-help.md";
 const requirements = "https://github.com/cakecnc/hashcat/blob/main/docs/hashcat-requirements.md";
 const examples = "https://github.com/cakecnc/hashcat/blob/main/docs/hashcat-example-hashes.md";
 const license = "https://github.com/hashcat/hashcat/blob/master/docs/license.txt";
-const languages = Object.keys(hashcatCopy) as HashcatLanguage[];
 const validFile = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
 const prepLinks = [official, "", "", requirements, "", examples];
 
 export default function HashcatPage() {
-  const [language, setLanguage] = useState<HashcatLanguage>("ko");
+  const { locale: preference } = useSitePreferences();
+  const language: HashcatLanguage = preference === "zh-CN" ? "zh" : preference === "ko" || preference === "ja" ? preference : "en";
   const [system, setSystem] = useState<"windows" | "mac" | "linux">("windows");
   const [mode, setMode] = useState("0");
   const [hashFile, setHashFile] = useState("my-hashes.txt");
@@ -51,12 +51,8 @@ export default function HashcatPage() {
   }[language];
 
   return (
-    <><SiteHeader active="hashcat" /><main id="main-content" className="hashcat-page" lang={t.htmlLang}>
+    <><SiteHeader active="hashcat" /><main id="main-content" className="hashcat-page" lang={t.htmlLang} dir="ltr">
       <header className="hashcat-hero">
-        <div className="hashcat-topbar">
-          <Link className="hashcat-brand" href="/" aria-label={t.home}><img src="/cnc-logo-hashcat.png?v=red-20261102" alt="C&C Corporation" width="1746" height="901" /></Link>
-          <div className="hashcat-language"><select value={language} aria-label="Language" onChange={(event) => { setLanguage(event.target.value as HashcatLanguage); setCopyStatus(""); }}>{languages.map((code) => <option key={code} value={code}>{hashcatCopy[code].name}</option>)}</select></div>
-        </div>
         <div className="hashcat-hero-grid">
           <div><p className="hashcat-kicker">{t.hero.kicker}</p><h1>{t.hero.title}<br /><em>{t.hero.accent}</em></h1><p className="hashcat-lead">{t.hero.lead}</p><a className="hashcat-primary" href="#generator">{t.hero.cta} <span aria-hidden="true">↗</span></a></div>
           <aside className="hashcat-hero-note" aria-label={t.hero.noteLabel}><span>{t.hero.noteLabel}</span><strong>{t.hero.noteTitle}</strong><p>{t.hero.note}</p></aside>

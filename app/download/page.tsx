@@ -7,7 +7,7 @@ const description = "Intel과 Apple Silicon을 모두 지원하는 macOS용 AIWO
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: "/download" },
-  openGraph: { title, description, url: "/download", images: ["/images/aiwork-wink-assistant-512.png"] },
+  openGraph: { title, description, url: "/download", images: ["/images/aiwork-b20-512.png"] },
   twitter: { card: "summary", title, description },
 };
 

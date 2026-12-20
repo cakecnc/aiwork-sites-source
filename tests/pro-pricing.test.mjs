@@ -48,7 +48,7 @@ test('Free, Pro, no automatic activation, and existing separate products are cle
   assert.doesNotMatch(c.proFeatures.join(' '),/무제한|unlimited/i);
   assert.match(c.proFeatures.join(' '),/Hashcat/);assert.match(c.proFeatures.join(' '),/Studio/);
   assert.match(c.activation,/아직 완료되지|not complete/);
-  assert.match(c.availability,/준비 중|pending/);
+  assert.match(c.availability,/무료로 다운로드|available now/);
   assert.match(c.business,/49/);assert.match(c.smartstore,/29/);
  }
 });

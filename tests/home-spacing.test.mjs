@@ -19,13 +19,16 @@ test('home presents Free with working navigation, illustration and real capture'
  assert.match(html,/support@aiwork.to/);
  assert.match(html,/cakesalon.kr/);
 });
-test('detail page evidence remains unchanged',()=>{
+test('archived evidence is unchanged outside the release and installer notes',()=>{
  const evidence=read('app/components/ProductEvidence.tsx');
  assert.equal(evidence.split('?v=matrix-20261112').length-1,2);
  assert.ok(evidence.includes('ACTUAL APP · MATRIX · 2026-11-12'));
  // Normalize only the independently reviewed Matrix capture URL and caption update.
  const previousEvidence=evidence.replaceAll('?v=matrix-20261112','').replace('ACTUAL APP · MATRIX · 2026-11-12','ACTUAL APP · 2026-11-11').replace('Matrix 테마가 활성화된 실제 AIWORK Browser 캡처입니다. 설명용 합성 이미지가 아닙니다.','설명용 합성 이미지가 아닌 실행 중인 AIWORK Browser 캡처입니다.').replace('These are captures of the running AIWORK Browser with the Matrix theme enabled, not generated product mockups.','These are captures of the running AIWORK Browser, not generated product mockups.');
- assert.equal(previousEvidence.replace('var(--product-evidence-padding, 64px 24px)','64px 24px'),before['app/components/ProductEvidence.tsx']);
+ const unchanged=source=>source.split("\n").filter(line=>!line.includes("This description follows the implementation checked")&&!line.includes("현재 설명은 macOS 로컬 개발 빌드")&&!line.includes("설치 파일과 활성화")&&!line.includes("Installer and activation"));
+ assert.deepEqual(unchanged(previousEvidence.replace('var(--product-evidence-padding, 64px 24px)','64px 24px')),unchanged(before['app/components/ProductEvidence.tsx']));
+ assert.match(evidence,/사이트 로그인, 패스키/);
+ assert.match(evidence,/Mac용 Free는 다운로드 페이지/);
 });
 test('existing cinematic, glow, header and global styles remain byte-identical',()=>{
  for(const f of ['app/globals.css','app/cinematic-theme.css','app/matrix-theme.css','app/header-flow.css'])assert.equal(read(f),before[f]);

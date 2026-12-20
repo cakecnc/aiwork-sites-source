@@ -19,6 +19,8 @@ const preferenceBoot = String.raw`
   };
 
   try {
+    const appearance = readPreference("aiwork-appearance");
+    if (appearance === "dark" || appearance === "light") root.dataset.appearance = appearance;
     const storedTheme = readPreference("aiwork-theme");
     root.dataset.theme = storedTheme === "aurora" ? "aurora" : "console";
     const storedCharacter = readPreference("aiwork-character");

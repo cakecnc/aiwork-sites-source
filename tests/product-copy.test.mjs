@@ -39,7 +39,7 @@ test('homepage cards are no longer marked planned, pricing links and legal ident
  assert.match(page,/className="download-link" href="\/download"/);
  assert.match(read("app/showcase/copy.ts"),/AI 모델 별도 연결/);
  assert.doesNotMatch(page,/출시 준비|출시 알림/);
- const layout=read('app/layout.tsx');assert.match(layout,/일반 공개 다운로드|공개 출시|공개 배포|출시 준비/);assert.match(layout,/https:\/\/aiwork\.to/);
+ const layout=read('app/layout.tsx');assert.match(layout,/Mac용 AIWORK Browser Free/);assert.match(layout,/https:\/\/aiwork\.to/);
  assert.ok(productCopyFiles.includes('app/i18n.ts'));
  // Compare every byte except the approved support address against the original snapshot.
  const config=read('app/site-config.ts');
@@ -56,5 +56,5 @@ test('homepage cards are no longer marked planned, pricing links and legal ident
 test('linked product and guide pages use current product details rather than obsolete extension instructions',()=>{
  const routes=['product','features','download','security','how-to-use','how-to-use/getting-started','how-to-use/browser','how-to-use/documents','how-to-use/web-research','how-to-use/daum-email'];
  for(const route of routes){ const page=read('app/'+route+'/page.tsx'); assert.match(page,/productTopic=/);assert.doesNotMatch(page,/V3\.1|appDataFolder|Chrome 116|Alt\+Shift/); }
- const detail=read('app/components/DetailPage.tsx');assert.match(detail,/if \(productTopic\) return <CurrentProductDetails/);assert.match(detail,/No general public installer yet/);assert.match(detail,/Automated email is not available/);assert.match(detail,/The existing \/privacy document covers the Chrome extension/);
+ const detail=read('app/components/DetailPage.tsx');assert.match(detail,/if \(productTopic\) return <CurrentProductDetails/);assert.ok(detail.includes("AIWORK-Browser-Free-0.4.4-b20-macOS-universal.dmg"));assert.doesNotMatch(detail,/No general public installer yet/);assert.match(detail,/Automated email is not available/);assert.match(detail,/privacy policy covers the Chrome extension/);
 });

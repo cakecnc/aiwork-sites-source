@@ -15,12 +15,16 @@ test('published captures retain the exact visually reviewed real-app bytes',()=>
 test('real captures and mockup are separately labeled, without pretending Pro has been activated',()=>{
  const s=read('app/components/ProductEvidence.tsx');assert.match(s,/Actual screens from the current build/);assert.match(s,/No AI model is connected/);assert.match(s,/while the app is on Free/);assert.match(s,/not generated product mockups/);assert.match(s,/width=\{3000\} height=\{1880\}/);
  const home=read('app/showcase/Showcase.tsx')+read('app/showcase/copy.ts');
- assert.match(home,/실제 Mac 화면 · Free 0.4.4 .*빌드 20/);
+ assert.match(home,/AIWORK Browser Free의 Google 시작 페이지/);
  assert.match(home,/simulated AI conversation/);
  const asset="public/images/product/free-mac-b20.webp";
  assert.ok(home.includes(asset.slice(6)));
  assert.equal(createHash('sha256').update(fs.readFileSync(new URL(asset,root))).digest('hex'),'5960a8bc8ce0552216cec06dab1420172deaecb2610eee3378227fef26e43899');
- assert.match(read('app/components/DetailPage.tsx'),/<ActualScreenshots \/>/);
+ for(const route of ["download","product","how-to-use/browser"]){
+   const page=read("out/"+route+"/index.html");
+   assert.ok(page.includes(asset.slice(6)));
+   assert.doesNotMatch(page,/20261111\.jpg|개발 빌드 화면 예시/);
+ }
 });
 test('the authorized Pro benefit is distinct from automatic activation and provider billing',()=>{
  const s=read('app/components/ProductEvidence.tsx');assert.match(s,/Hashcat and Studio at no additional charge/);assert.match(s,/automatic cross-product entitlement linking is complete/);assert.match(s,/provider charges and account conditions are separate/);
