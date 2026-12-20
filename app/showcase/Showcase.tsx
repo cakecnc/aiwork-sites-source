@@ -251,7 +251,7 @@ export default function Showcase() {
         <section className="terms" id="free" lang={locale}>
           <div className="limit">
             <h2>{ui.start}</h2>
-            <div className="steps">
+            <div className="setup-steps">
               <article id="download">
                 <h3>01　{ui.install}</h3>
                 <p>{ui.dmgtip}</p>

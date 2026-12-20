@@ -317,21 +317,21 @@
   letter-spacing: -0.055em;
   line-height: 1.25;
 }
-#showcase .steps {
+#showcase .setup-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6%;
   margin-top: 48px;
 }
-#showcase .steps h3 {
+#showcase .setup-steps h3 {
   font-size: 22px;
   letter-spacing: -0.05em;
 }
-#showcase .steps p {
+#showcase .setup-steps p {
   color: var(--sub);
   margin: 12px 0;
 }
-#showcase .steps article {
+#showcase .setup-steps article {
   border-top: 1px solid var(--rule);
   padding: 24px 0;
 }
@@ -388,14 +388,14 @@
   #showcase .frame {
     border-radius: 12px;
   }
-  #showcase .steps {
+  #showcase .setup-steps {
     display: block;
     margin-top: 24px;
   }
-  #showcase .steps h3 {
+  #showcase .setup-steps h3 {
     font-size: 20px;
   }
-  #showcase .steps article {
+  #showcase .setup-steps article {
     padding: 18px 0;
   }
   #showcase .terms {
@@ -1493,7 +1493,7 @@ body:has(#showcase) {
   white-space: nowrap;
   overflow: hidden;
 }
-#showcase .steps h3,
+#showcase .setup-steps h3,
 #showcase .copy h3 {
   overflow-wrap: anywhere;
 }

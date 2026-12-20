@@ -54,3 +54,13 @@ test('each supported locale has demo, setup, pricing and display text',async()=>
    assert.match(labels[locale].pro,/Hashcat/);
  }
 });
+
+test('home installation instructions stay isolated from the guide’s narrow index column',()=>{
+ const html=read('out/index.html');
+ assert.match(html,/class="setup-steps"/);
+ assert.doesNotMatch(html,/class="steps"/);
+ assert.doesNotMatch(read('app/globals.css'),/\.setup-steps\b/);
+ const styles=read('app/showcase/landing.css');
+ assert.match(styles,/#showcase \.setup-steps\s*\{\s*display: grid/);
+ assert.match(styles,/#showcase \.setup-steps\s*\{\s*display: block/);
+});
