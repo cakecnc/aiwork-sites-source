@@ -147,8 +147,8 @@ export default function SiteHeader({
 
           <div className="header-actions">
             <PreferenceControls />
-            <a className="install-small" href="/download">
-              {copy.nav.install}
+            <a className="install-small" href={active === "download" ? "#mac" : "/download"}>
+              {active === "download" ? (locale === "ko" ? "Mac 다운로드" : "Mac download") : copy.nav.install}
             </a>
           </div>
         </div>

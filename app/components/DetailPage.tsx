@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import AvailabilityNotice from "./AvailabilityNotice";
 import { ActualScreenshots, ProAccessNotice, ProductDetailSections } from "./ProductEvidence";
 import { homeWorkbenchMessages } from "../home-workbench-i18n";
@@ -377,6 +378,7 @@ export default function DetailPage({
     document.title = `AIWORK | ${internationalHero.title.join(" ")}`;
   }, [internationalHero.title, isKorean, ready, productTopic]);
 
+  if (productTopic === "download") return <FreeMacDownload ko={isKorean} />;
   if (productTopic) return <CurrentProductDetails topic={productTopic} />;
 
   return (
@@ -457,6 +459,53 @@ export default function DetailPage({
         )}
       </article>
 
+      <SiteFooter />
+    </main>
+  );
+}
+
+function FreeMacDownload({ ko }: { ko: boolean }) {
+  const dmg = "/download/AIWORK-Browser-Free-0.4.4-b19-macOS-universal.dmg";
+  return (
+    <main className="site-shell detail-shell" id="main-content">
+      <SiteHeader active="download" />
+      <article className="detail-page" lang={ko ? "ko" : "en"} dir="ltr">
+        <header className="detail-hero" id="mac">
+          <div className="detail-hero-copy">
+            <span className="section-kicker">macOS · 0.4.4 (19)</span>
+            <span className="status-pill">{ko ? "Apple 공증 완료" : "Notarized by Apple"}</span>
+            <h1>AIWORK Browser Free</h1>
+            <p>{ko ? "웹을 탐색하면서 옆에서 AI와 대화하세요. 무료판은 결제나 라이선스 키 없이 시작할 수 있습니다." : "Browse the web and chat with AI side by side. Start for free without payment or a license key."}</p>
+            <a className="primary-button" href={dmg} download>{ko ? "Mac용 무료 다운로드 ↓" : "Download for Mac ↓"}</a>
+            <a className="secondary-button" href={dmg + ".sha256"} download>SHA-256</a>
+            <p>macOS 12+ · Apple Silicon &amp; Intel · DMG · 255 MB</p>
+          </div>
+          <div className="detail-visual detail-visual-wide">
+            <Image src="/images/product/aiwork-browser-netghost-20261111.jpg?v=matrix-20261112"
+              alt={ko ? "NetGhost 프로필과 AI 대화창" : "NetGhost profile and AI chat panel"}
+              width={3000} height={1880} unoptimized loading="eager" />
+            <span className="detail-visual-label">{ko ? "개발 빌드 화면 예시" : "Development build preview"}</span>
+          </div>
+        </header>
+        <section className="content-section">
+          <div className="content-heading">
+            <span>01 · INSTALL</span>
+            <h2>{ko ? "Mac에 설치하기" : "Install on your Mac"}</h2>
+            <p>{ko ? "다운로드한 DMG를 열고 AIWORK Browser를 Applications 폴더로 드래그하세요. 디스크 이미지를 꺼낸 뒤 응용 프로그램에서 앱을 열고 작업 폴더를 선택하세요." : "Open the DMG and drag AIWORK Browser into Applications. Eject the disk image, open the app from Applications and select a workspace."}</p>
+          </div>
+          <div className="content-heading">
+            <span>02 · FREE</span>
+            <h2>{ko ? "무료판 사용 범위" : "Included in Free"}</h2>
+            <p>{ko ? "프로젝트 1개, 작업 탭 3개, 대기 요청 3개를 지원합니다. AI 대화에는 별도 모델 연결이 필요하며 외부 서비스 사용료가 발생할 수 있습니다. 이 배포본에는 REA 분석 도구와 Touch ID 기능이 없습니다." : "Use one project, three task tabs and three pending requests. AI chat requires a separate model connection. External providers may charge fees. This build excludes REA tools and Touch ID."}</p>
+          </div>
+          <div className="content-heading">
+            <span>03 · LOCAL DATA</span>
+            <h2>{ko ? "작업 폴더 관리" : "Your local workspace"}</h2>
+            <p>{ko ? "로그인 세션과 작업 자료는 Mac에 저장될 수 있습니다. 작업 문서는 일반 텍스트로 남을 수 있으며 프로필 삭제 후에도 남을 수 있습니다. 본인만 접근할 수 있는 폴더를 선택하세요." : "Login sessions and work data may be saved on your Mac. Documents may remain in plain text even after profile deletion. Choose a private workspace."}</p>
+          </div>
+          <a className="secondary-button" href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
+        </section>
+      </article>
       <SiteFooter />
     </main>
   );
