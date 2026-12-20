@@ -27,7 +27,7 @@ export default function SiteFooter() {
         <a href="/privacy">{ui.privacy}</a>
         <a href="/contact">{copy.nav.contact}</a>
         <a href="/contact/#development">
-          {locale === "ko" ? "맞춤 개발 문의" : "Custom development"}
+          {locale === "ko" ? "개발 의뢰" : "Custom development"}
         </a>
         <a href="/research">Research</a>
         <a href="/hashcat">Hashcat</a>

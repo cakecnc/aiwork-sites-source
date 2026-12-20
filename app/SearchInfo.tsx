@@ -25,8 +25,15 @@ const services = {
   "@type": "Service",
   "@id": "https://aiwork.to/contact/#development",
   url: "https://aiwork.to/contact/#development",
-  name: "프로그램·앱·웹페이지 맞춤 개발",
-  serviceType: ["업무 프로그램 개발", "모바일 앱 개발", "웹페이지 제작"],
+  name: "맞춤 개발 의뢰 및 AI 코드 수정·완성",
+  serviceType: [
+    "업무 프로그램 개발",
+    "모바일 앱 개발",
+    "웹페이지 제작",
+    "AI 코드 수정·완성",
+    "기능 개선·유지보수",
+    "출시·배포 지원",
+  ],
   provider: publisher,
   availableChannel: {
     "@type": "ServiceChannel",

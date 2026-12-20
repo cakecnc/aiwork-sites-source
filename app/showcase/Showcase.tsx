@@ -234,6 +234,42 @@ export default function Showcase() {
             </div>
           </section>
           <section
+            className="dev-intro limit"
+            lang={ko ? "ko" : "en"}
+            dir="ltr"
+            aria-labelledby="dev-home"
+          >
+            <p className="section-kicker">{ko ? "개발 의뢰" : "Development"}</p>
+            <h2 id="dev-home">
+              {ko ? (
+                <>
+                  AI로 시작한 개발,
+                  <br />
+                  AIWORK가 완성합니다.
+                </>
+              ) : (
+                <>
+                  Started with AI?
+                  <br />
+                  Let’s get it ready to launch.
+                </>
+              )}
+            </h2>
+            <p className="dev-summary">
+              {ko
+                ? "AI로 만든 앱이 실행되지 않거나 웹사이트 배포가 막혔나요? 기존 코드를 검토하고 오류 수정부터 기능 개선, 서버 연동과 출시까지 도와드립니다."
+                : "We review AI-generated code, fix bugs and help you finish and launch your app, website or software."}
+            </p>
+            <div className="dev-actions">
+              <a className="primary-button" href="/contact/#development">
+                {ko ? "개발 의뢰하기" : "Start a project"} ↗
+              </a>
+              <a className="secondary-button" href="/contact/#ai-code">
+                {ko ? "AI 코드 수정 상담" : "Get help with AI code"} ↗
+              </a>
+            </div>
+          </section>
+          <section
             className="discover limit"
             aria-label={ko ? "다른 서비스" : "More from C&C"}
           >

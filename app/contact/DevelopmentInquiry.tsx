@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSitePreferences } from "../preferences";
 import { SUPPORT_EMAIL } from "../site-config";
 
 const options = [
   {
+    id: "program",
     ko: "프로그램",
     en: "Software",
     hint: [
@@ -14,6 +15,7 @@ const options = [
     ],
   },
   {
+    id: "app",
     ko: "앱",
     en: "Mobile app",
     hint: [
@@ -22,52 +24,202 @@ const options = [
     ],
   },
   {
-    ko: "웹페이지",
+    id: "web",
+    ko: "웹사이트",
     en: "Website",
     hint: [
       "예시) 모바일에서도 제품을 둘러보고 견적을 요청할 수 있는 홈페이지",
       "A responsive product catalog with a quote request form",
     ],
   },
+  {
+    id: "ai",
+    ko: "AI 코드 수정·완성",
+    en: "AI code repair",
+    hint: [
+      "예시) Cursor로 만든 예약 앱에서 로그인하면 빈 화면이 나와요. 오류를 고치고 앱 출시까지 하고 싶습니다.",
+      "Example: My AI-built app shows a blank page after login. I need help fixing it and releasing it.",
+    ],
+  },
+  {
+    id: "maintenance",
+    ko: "기능 개선·유지보수",
+    en: "Maintenance",
+    hint: [
+      "예시) 기존 주문 관리 화면에 엑셀 내보내기를 추가하고 싶습니다.",
+      "Example: Add spreadsheet export to our orders page.",
+    ],
+  },
+  {
+    id: "launch",
+    ko: "출시·배포 지원",
+    en: "Launch & deployment",
+    hint: [
+      "예시) 개발이 끝난 앱을 앱스토어에 출시하고 싶습니다.",
+      "Example: Help me publish my finished app to the App Store.",
+    ],
+  },
 ];
 
+const aiIndex = options.findIndex((option) => option.id === "ai");
+const extra = [
+  ["tool", "사용한 AI 도구", "AI tool", "ChatGPT, Cursor, Claude…"],
+  ["progress", "현재 개발 단계", "Current stage", ""],
+  ["source", "소스코드 보유 여부", "Source code available?", ""],
+  [
+    "url",
+    "공개 참고 사이트·GitHub 주소",
+    "Public website or GitHub link",
+    "https://",
+  ],
+  ["budget", "예상 예산", "Budget", ""],
+] as const;
+const endpoint = "/contact/submit/index.php";
 export default function DevelopmentInquiry() {
   const { locale } = useSitePreferences();
   const ko = locale === "ko";
   const [selected, select] = useState(0);
-  const [notes, write] = useState("");
-  const [schedule, plan] = useState("");
-  const [copyState, setCopyState] = useState<"ready" | "copied" | "manual">(
-    "ready",
-  );
+  const [state, setState] = useState<
+    "ready" | "busy" | "accepted" | "failed" | "limit" | "uncertain"
+  >("ready");
+  const lock = useRef(false);
+  const last = useRef({ data: "", key: "" });
+  const [available, enable] = useState<boolean | null>(null);
+  const [ticket, setTicket] = useState("");
   const item = options[selected];
-  const subject = ko
-    ? item.ko + " 개발 문의"
-    : item.en + " development inquiry";
-  const body = [
-    (ko ? "개발 분야 · " : "Project · ") + (ko ? item.ko : item.en),
-    (ko ? "희망 일정 · " : "Timeline · ") +
-      (schedule.trim() || (ko ? "협의" : "Flexible")),
-    "",
-    ko ? "필요한 기능과 사용 환경" : "Features and intended use",
-    notes.trim(),
-  ].join("\r\n");
-  const email =
-    "mailto:" +
-    SUPPORT_EMAIL +
-    "?subject=" +
-    encodeURIComponent(subject) +
-    "&body=" +
-    encodeURIComponent(body);
-  const draft = subject + "\r\n\r\n" + body;
-  async function copy() {
+  const ai = item.id === "ai";
+  useEffect(() => {
+    const sync = () => {
+      if (location.hash === "#ai-code" && !lock.current) {
+        select(aiIndex);
+        setState("ready");
+      }
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    const abort = new AbortController();
+    const timer = setTimeout(() => {
+      abort.abort();
+      enable(false);
+    }, 8000);
+    fetch(endpoint, {
+      cache: "no-store",
+      signal: abort.signal,
+      credentials: "omit",
+    })
+      .then(async (r) => {
+        enable(r.ok && (await r.json()).ready === true);
+      })
+      .catch(() => {
+        if (!abort.signal.aborted) enable(false);
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("hashchange", sync);
+      abort.abort();
+    };
+  }, []);
+  const busy = state === "busy";
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (lock.current || available === null) return;
+    const form = e.currentTarget;
+    const fields = new FormData(form);
+    const read = (name: string) => String(fields.get(name) ?? "").trim();
+    const details = ai
+      ? extra
+          .filter(([name]) => read(name))
+          .map(([name, label]) => label + " · " + read(name))
+      : [];
+    const data = {
+      kind: item.id,
+      message: [read("message"), ...details].join("\n"),
+      schedule: read("schedule"),
+      email: read("email"),
+      website: read("website"),
+      consent: fields.has("consent"),
+    };
+    if (read("message").length < 10) {
+      setState("failed");
+      return;
+    }
+    if (!available) {
+      const body = [
+        "회신 이메일 · " + data.email,
+        "희망 일정 · " + data.schedule,
+        "",
+        data.message,
+      ].join("\r\n");
+      window.location.href =
+        "mailto:" +
+        SUPPORT_EMAIL +
+        "?subject=" +
+        encodeURIComponent("[AIWORK] " + item.ko + " 문의") +
+        "&body=" +
+        encodeURIComponent(body);
+      return;
+    }
+    lock.current = true;
+    setState("busy");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
     try {
-      await navigator.clipboard.writeText(draft);
-      setCopyState("copied");
+      const snapshot = JSON.stringify(data);
+      if (last.current.data !== snapshot)
+        last.current = { data: snapshot, key: crypto.randomUUID() };
+      const response = await fetch(endpoint, {
+        method: "POST",
+        mode: "same-origin",
+        redirect: "error",
+        credentials: "omit",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({ ...data, requestKey: last.current.key }),
+      });
+      if (response.status === 429) {
+        setState("limit");
+        return;
+      }
+      if (response.status === 422) {
+        setState("failed");
+        return;
+      }
+      const result = await response.json();
+      if (
+        response.status !== 200 ||
+        result.accepted !== true ||
+        !/^[A-F0-9]{12}$/.test(result.ticket)
+      ) {
+        setState("uncertain");
+        return;
+      }
+      setTicket(result.ticket);
+      form.reset();
+      select(location.hash === "#ai-code" ? aiIndex : 0);
+      last.current = { data: "", key: "" };
+      setState("accepted");
     } catch {
-      setCopyState("manual");
+      setState("uncertain");
+    } finally {
+      clearTimeout(timer);
+      lock.current = false;
     }
   }
+  const status = {
+    ready: "",
+    busy: ko ? "접수 중…" : "Submitting…",
+    accepted: ko
+      ? "접수했습니다. 문의 번호 " + ticket
+      : "Inquiry received. Reference " + ticket,
+    failed: ko
+      ? "회신 이메일과 문의 내용(10자 이상), 동의를 확인해 주세요."
+      : "Check your email, details (at least 10 characters) and consent.",
+    limit: ko ? "잠시 후 다시 시도해 주세요." : "Please try again later.",
+    uncertain: ko
+      ? "접수 여부를 확인하지 못했습니다. 입력한 내용을 유지했습니다. 같은 내용으로 다시 확인하거나 전화로 문의해 주세요."
+      : "We could not confirm submission. Your details are still here. Retry without editing or call us.",
+  }[state];
   return (
     <section
       className="dev-inquiry"
@@ -75,55 +227,117 @@ export default function DevelopmentInquiry() {
       aria-labelledby="dev-title"
       lang={ko ? "ko" : "en"}
       dir="ltr"
-      onChange={() => setCopyState("ready")}
     >
-      <div>
-        <span className="section-kicker">DEVELOPMENT</span>
-        <h2 id="dev-title">{ko ? "맞춤 개발 문의" : "Custom development"}</h2>
+      <div id="ai-code">
+        <span className="section-kicker">
+          {ko ? "개발 의뢰" : "Development"}
+        </span>
+        <h2 id="dev-title">
+          {ko ? "어떤 도움이 필요하신가요?" : "How can we help?"}
+        </h2>
         <p>
           {ko
-            ? "누가 어떤 일을 할 때 쓸지 알려주세요. 필요한 기능과 일정이 정해지지 않았다면 해결하고 싶은 문제부터 적어도 좋습니다."
-            : "Tell us who will use it and what they need to do. If the scope is still open, describe the problem you want to solve."}
+            ? "AI로 만든 앱, 프로그램, 웹사이트가 원하는 대로 작동하지 않나요? 기존 코드를 검토해 오류를 바로잡고 필요한 기능을 추가해 출시까지 도와드립니다."
+            : "We build new software and websites, fix AI-generated code and help you launch. Tell us where you got stuck."}
         </p>
         <p>
-          <a href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
+          <strong>{ko ? "AI 코드 수정·완성" : "AI code repair"}</strong>
+          <br />
+          {ko
+            ? "만들고 있는 기능과 막힌 부분을 알려주세요. 소스코드가 없어도 현재 상황부터 상담할 수 있습니다."
+            : "Describe what you built and where you got stuck. You can start without sharing your code."}
         </p>
+        <p>{SUPPORT_EMAIL}</p>
         <p>
           <a href="tel:+82806647077">+82-80-664-7077</a>
         </p>
       </div>
-      <div className="dev-fields">
-        <fieldset>
-          <legend>{ko ? "개발 분야" : "Project type"}</legend>
+      <form
+        className="dev-fields"
+        method="post"
+        action={endpoint}
+        onSubmit={submit}
+        aria-busy={busy}
+        onChange={() => {
+          if (!lock.current) setState("ready");
+        }}
+      >
+        <input
+          type="text"
+          hidden
+          name="website"
+          autoComplete="off"
+          tabIndex={-1}
+        />
+        <fieldset disabled={busy}>
+          <legend>{ko ? "의뢰 분야" : "Project type"}</legend>
           {options.map((o, i) => (
-            <label key={o.en}>
+            <label key={o.en} className={i === selected ? "chosen" : undefined}>
               <input
                 type="radio"
                 name="development-type"
                 checked={i === selected}
-                onChange={() => select(i)}
+                onChange={() => {
+                  select(i);
+                  if (location.hash === "#ai-code" && i !== aiIndex)
+                    history.replaceState(history.state, "", "#development");
+                }}
               />
               {ko ? o.ko : o.en}
             </label>
           ))}
         </fieldset>
         <label>
+          {ko ? "회신 이메일" : "Reply email"}
+          <input
+            type="email"
+            name="email"
+            required
+            maxLength={254}
+            disabled={busy}
+            autoComplete="email"
+          />
+        </label>
+        <label>
           {ko ? "필요한 기능과 사용 환경" : "Project details"}
           <textarea
-            value={notes}
+            name="message"
+            required
+            disabled={busy}
+            minLength={10}
             maxLength={440}
             rows={5}
-            onChange={(e) => write(e.target.value)}
+
             placeholder={item.hint[ko ? 0 : 1]}
           />
         </label>
+        {ai && (
+          <details open className="ai-fields">
+            <summary>
+              {ko ? "AI 프로젝트 정보 (선택)" : "AI project details (optional)"}
+            </summary>
+            {extra.map(([name, kr, en, hint]) => (
+              <label key={name}>
+                {ko ? kr : en}
+                <input
+                  type={name === "url" ? "url" : "text"}
+                  name={name}
+                  placeholder={hint}
+                  maxLength={name === "url" ? 180 : 60}
+                  disabled={busy}
+                />
+              </label>
+            ))}
+          </details>
+        )}
         <label>
           {ko ? "희망 일정 (선택)" : "Timeline (optional)"}
           <input
             type="text"
-            value={schedule}
+            name="schedule"
+            disabled={busy}
             maxLength={50}
-            onChange={(e) => plan(e.target.value)}
+
             placeholder={
               ko ? "예시) 3월 중 시범 운영" : "For example, a pilot in March"
             }
@@ -131,38 +345,53 @@ export default function DevelopmentInquiry() {
         </label>
         <small>
           {ko
-            ? "비밀번호나 고객 정보는 적지 마세요. 이메일 앱에서 내용을 확인하고 보내야 문의가 접수됩니다."
-            : "Leave out passwords and customer data. Review and send the message in your email app to complete your inquiry."}
+            ? "10~440자로 작성해 주세요. 비밀번호·API 키·고객 정보와 비공개 링크는 적지 마세요."
+            : "Use 10–440 characters. Leave out passwords and customer data."}
         </small>
+        <label
+          style={{ display: "flex", alignItems: "flex-start", fontWeight: 400 }}
+        >
+          <input type="checkbox" name="consent" required disabled={busy} />
+          {ko
+            ? "문의 확인과 답변을 위해 이메일과 작성 내용을 수집하고 이용하는 데 동의합니다. (필수)"
+            : "I agree to the use of my email and inquiry details to process and reply to my request. (Required)"}
+        </label>
+        {available === false && (
+          <small>
+            {ko
+              ? "현재 이메일 상담을 이용할 수 있습니다. 메일 앱에서 보내기를 눌러야 접수됩니다."
+              : "Send the draft in your email app to complete your inquiry."}
+          </small>
+        )}
         <div className="dev-actions">
-          <a className="primary-button" href={email}>
-            {ko ? "문의 메일 작성" : "Compose email"} ↗
-          </a>
-          <button type="button" className="secondary-button" onClick={copy}>
-            {ko ? "문의 내용 복사" : "Copy inquiry"}
+          <button
+            type="submit"
+            className="primary-button"
+            disabled={busy || available === null}
+          >
+            {available === null
+              ? ko
+                ? "접수 방법 확인 중…"
+                : "Checking availability…"
+              : !available
+                ? ko
+                  ? "문의 메일 작성"
+                  : "Compose email"
+                : busy
+                  ? status
+                  : state === "uncertain"
+                    ? ko
+                      ? "접수 다시 확인"
+                      : "Check again"
+                    : ko
+                      ? "개발 문의 접수"
+                      : "Submit inquiry"}
           </button>
         </div>
-        <div role="status">
-          {copyState === "copied" ? (
-            ko ? (
-              "복사했습니다. 사용하시는 메일에 붙여 넣어 보내세요."
-            ) : (
-              "Copied. Paste into your email and send."
-            )
-          ) : copyState === "manual" ? (
-            <label>
-              {ko
-                ? "아래 내용을 직접 복사하세요."
-                : "Select and copy the text below."}
-              <textarea
-                readOnly
-                value={draft}
-                onFocus={(e) => e.target.select()}
-              />
-            </label>
-          ) : null}
+        <div role="status" aria-live="polite">
+          {status}
         </div>
-      </div>
+      </form>
     </section>
   );
 }

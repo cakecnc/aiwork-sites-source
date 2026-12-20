@@ -59,13 +59,18 @@ export default function SiteHeader({
     ["product", "/product", copy.nav.product],
     ["guide", "/how-to-use", guideLabels[locale]],
     ["pricing", "/pricing", text.pricing],
+    [
+      "development",
+      "/contact/#development",
+      locale === "ko" ? "개발 의뢰" : "Development",
+    ],
     ["research", "/research", "Research"],
     ["hashcat", "/hashcat", "Hashcat"],
     ["lumi", "/lumi-bloom/", "LUMI BLOOM"],
     [
       "contact",
-      "/contact",
-      locale === "ko" ? "개발·제품 문의" : copy.nav.contact,
+      locale === "ko" ? "/contact/#support" : "/contact",
+      locale === "ko" ? "고객지원" : copy.nav.contact,
     ],
   ];
   return (
@@ -134,6 +139,7 @@ export default function SiteHeader({
             <a
               key={id}
               href={href}
+              onClick={() => setOpen(false)}
               aria-current={active === id ? "page" : undefined}
             >
               {label}

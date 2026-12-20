@@ -8,8 +8,8 @@ import { SUPPORT_EMAIL } from "../site-config";
 
 export const metadata: Metadata = pageMetadata(
   "/contact",
-  "AIWORK 문의 | 프로그램·앱·웹페이지 개발과 제품 상담",
-  "프로그램, 모바일 앱, 웹페이지 맞춤 개발을 문의하거나 AIWORK 제품 도입과 구매를 상담하세요.",
+  "개발 의뢰 · AI 코드 수정·완성 | AIWORK 고객지원",
+  "AI로 만든 프로그램·앱·웹사이트의 오류 수정, 기능 개선, 출시와 신규 개발을 상담하세요. AIWORK 제품 문의와 구매 상담도 가능합니다.",
 );
 
 const inquiries = [
@@ -24,7 +24,7 @@ const inquiries = [
     label: "BUSINESS",
     title: "도입 상담",
     description:
-      "현재 업무 도구, 연결할 자료, 보안과 승인 요구사항을 무엇이 필요하세요?",
+      "현재 사용하는 도구와 연동할 자료, 필요한 보안 조건을 알려주세요.",
     subject: "AIWORK 도입 상담",
   },
   {
@@ -50,10 +50,10 @@ export default function ContactPage() {
             무엇이 필요하세요?
           </>
         }
-        description="프로그램·앱·웹페이지 개발을 상담하고, AIWORK 제품 도입과 구매도 도와드립니다."
+        description="프로그램·앱·웹사이트 신규 개발과 AI 코드 수정·완성을 의뢰하세요. 제품 도입과 구매는 아래 고객지원에서 상담할 수 있습니다."
         imageLabel="AIWORK CONTACT AGENT"
       >
-        <section className="content-section">
+        <section className="content-section" id="support">
           <div className="content-heading">
             <span>CONTACT PATH</span>
             <h2>AIWORK 제품 문의</h2>

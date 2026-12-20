@@ -819,3 +819,85 @@ td {
     font-size: 15px;
   }
 }
+
+#showcase .dev-intro {
+  padding-block: clamp(50px, 7vw, 94px) 20px;
+  text-align: center;
+}
+#showcase .dev-intro h2 {
+  margin: 14px auto 20px;
+  font-size: clamp(30px, 4.1vw, 60px);
+  line-height: 1.18;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+#showcase .dev-summary {
+  max-width: 570px;
+  margin: auto;
+  font-size: clamp(16px, 1.55vw, 20px);
+  color: var(--sub);
+  text-wrap: balance;
+}
+#showcase .dev-actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+#showcase .dev-actions .primary-button {
+  color: white;
+}
+#showcase .dev-actions .secondary-button {
+  color: var(--green);
+}
+.dev-fields fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.dev-fields fieldset label {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 12px;
+  font-weight: 550;
+  word-break: keep-all;
+}
+.dev-fields fieldset .chosen {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--paper);
+}
+.dev-fields input[type="radio"] {
+  accent-color: var(--green);
+}
+.ai-fields {
+  padding: 16px;
+  background: var(--paper);
+  border-radius: 16px;
+}
+.ai-fields summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.ai-fields label {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  min-width: 0;
+  font-size: 15px;
+}
+#ai-code {
+  scroll-margin-top: 32px;
+  min-width: 0;
+}
+.dev-fields [role="status"] {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .dev-fields fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #showcase .dev-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+}
