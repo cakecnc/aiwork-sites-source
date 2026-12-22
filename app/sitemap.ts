@@ -13,6 +13,7 @@ const routes = [
   "/hashcat",
   "/lumi-bloom/",
   "/stitch-the-sea/",
+  ...["en", "ja", "zh-Hans", "zh-Hant"].map((lang) => `/stitch-the-sea/?lang=${lang}`),
   "/lumi-bloom/ios/",
   "/privacy",
   "/how-to-use",
@@ -26,7 +27,7 @@ const routes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: new URL(
-      route.endsWith("/") ? route : route + "/",
+      route.endsWith("/") || route.includes("?") ? route : route + "/",
       "https://aiwork.to/",
     ).href,
   }));

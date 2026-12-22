@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
+RewriteRule ^(index\.html)?$ en.html [END]
+RewriteCond %{QUERY_STRING} (^|&)lang=ja(&|$)
+RewriteRule ^(index\.html)?$ ja.html [END]
+RewriteCond %{QUERY_STRING} (^|&)lang=zh-Hans(&|$)
+RewriteRule ^(index\.html)?$ zh-Hans.html [END]
+RewriteCond %{QUERY_STRING} (^|&)lang=zh-Hant(&|$)
+RewriteRule ^(index\.html)?$ zh-Hant.html [END]
