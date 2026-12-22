@@ -36,6 +36,8 @@ export default function SiteFooter() {
         </a>
       </div>
       <div className="routes game-links">
+        <a href="/#apps">{locale === "ko" ? "출시 앱 소개" : "Our apps"}</a>
+        <a href="/stitch-the-sea/">{locale === "ko" ? "수평선을 꿰매다" : "Stitch the Sea"}</a>
         <a href="/lumi-bloom/">LUMI BLOOM · iOS &amp; Android</a>
         <a href="https://apps.apple.com/kr/app/id6848120388">App Store ↗</a>
         <a href="/lumi-bloom/ios/">

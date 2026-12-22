@@ -12,6 +12,7 @@ const routes = [
   "/research",
   "/hashcat",
   "/lumi-bloom/",
+  "/stitch-the-sea/",
   "/lumi-bloom/ios/",
   "/privacy",
   "/how-to-use",

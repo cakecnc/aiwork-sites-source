@@ -279,9 +279,26 @@ export default function Showcase() {
             <a href="/hashcat">
               Hashcat <span>↗</span>
             </a>
-            <a href="/lumi-bloom/">
-              LUMI BLOOM <span>↗</span>
+            <a href="#apps">
+              {ko ? "출시 앱 소개" : "Our apps"} <span>↓</span>
             </a>
+          </section>
+          <section className="limit app-gallery" id="apps" aria-labelledby="apps-title">
+            <h2 id="apps-title">{ko ? "출시 앱 소개" : "Our apps"}</h2>
+            <div>
+              <a href="/lumi-bloom/">
+                <Image src="/lumi-bloom/bloom-512.png" alt="" width={80} height={80} unoptimized />
+                <span><strong>LUMI BLOOM</strong>
+                  {ko ? "빛의 길을 잇고 나만의 정원을 가꿔 보세요." : "Connect paths of light and grow your garden."}
+                </span><span aria-hidden="true">↗</span>
+              </a>
+              <a href={"/stitch-the-sea/?lang=" + (locale === "zh-CN" ? "zh-Hans" : ko || locale === "ja" ? locale : "en")}>
+                <Image src="/stitch-the-sea/tv-ko.jpg" alt="" width={80} height={80} unoptimized />
+                <span><strong>{ko ? "수평선을 꿰매다" : "Stitch the Sea"}</strong>
+                  {ko ? "달빛 아래 수평선을 움직이는 100개의 퍼즐." : "Shape the moonlit horizon across 100 puzzles."}
+                </span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </section>
         </main>
       </div>
