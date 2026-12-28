@@ -482,6 +482,8 @@
   padding: 10px 22px;
 }
 #showcase .device {
+  /* The 3D frame can sit in front of the tilted replay button. */
+  pointer-events: none;
   --depth: clamp(7px, 1.35vw, 16px);
   --radius: clamp(12px, 1.45vw, 21px);
   width: min(880px, 81vw, calc((100svh - 345px) * 1.55));
@@ -524,6 +526,9 @@
 }
 #showcase .face.front {
   transform: translateZ(var(--depth));
+}
+#showcase .face.front:not([inert]) {
+  pointer-events: auto;
 }
 #showcase .face.rear {
   position: absolute;
