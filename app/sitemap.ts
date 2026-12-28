@@ -1,5 +1,6 @@
 export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
+import { lumiBloomPages } from "./showcase/copy";
 
 const routes = [
   "",
@@ -11,7 +12,7 @@ const routes = [
   "/contact",
   "/research",
   "/hashcat",
-  "/lumi-bloom/",
+  ...Object.values(lumiBloomPages),
   "/stitch-the-sea/",
   ...["en", "ja", "zh-Hans", "zh-Hant"].map((lang) => `/stitch-the-sea/?lang=${lang}`),
   "/lumi-bloom/ios/",

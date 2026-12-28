@@ -161,6 +161,8 @@ button:disabled {
   gap: 12px;
 }
 .site-brand {
+  min-width: 44px;
+  min-height: 44px;
   gap: 7px;
   color: var(--ink);
   font-weight: 750;
@@ -196,7 +198,7 @@ a[aria-current] {
   border-radius: 22px;
   font-size: 13px;
   padding: 6px 10px;
-  min-height: 36px;
+  min-height: 44px;
 }
 .menu-toggle {
   display: none;
@@ -213,8 +215,17 @@ a[aria-current] {
   font-style: normal;
   margin: 20px 0;
 }
+.site-foot a,
+.site-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+}
 .site-foot a {
   color: inherit;
+  vertical-align: middle;
 }
 .routes {
   color: var(--ink);
@@ -642,7 +653,7 @@ td {
   }
   .menu-toggle {
     display: block;
-    width: 38px;
+    width: 44px;
     padding: 0;
     font-size: 20px;
   }
@@ -716,7 +727,7 @@ td {
     font-size: 13px;
   }
   .routes {
-    gap: 12px 16px;
+    gap: 8px 16px;
   }
   .site-head nav .preferences {
     gap: 3px;

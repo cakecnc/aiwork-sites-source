@@ -77,6 +77,22 @@ export const headings: Record<
 };
 export const shot = "/images/product/free-mac-b20.webp";
 
+export const lumiBloomPages = {
+  ko: "/lumi-bloom/",
+  en: "/lumi-bloom/?lang=en",
+} as const;
+
+export function lumiBloomLinks(locale: Locale) {
+  const korean = locale === "ko";
+  return {
+    page: korean ? lumiBloomPages.ko : lumiBloomPages.en,
+    store: korean
+      ? "https://apps.apple.com/kr/app/id6848120388"
+      : "https://apps.apple.com/app/id6848120388",
+  };
+}
+
+
 export const labels = {
   ko: {
     walk: "느리게 걷는 오후",

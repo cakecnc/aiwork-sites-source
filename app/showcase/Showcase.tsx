@@ -8,7 +8,7 @@ import SiteFooter from "../components/SiteFooter";
 import { mountMotion } from "./motion";
 import "./landing.css";
 
-import { headings, labels, shot } from "./copy";
+import { headings, labels, lumiBloomLinks, shot } from "./copy";
 function lines(text: string) {
   const [first, second] = text.split("\n");
   return second ? (
@@ -286,7 +286,7 @@ export default function Showcase() {
           <section className="limit app-gallery" id="apps" aria-labelledby="apps-title">
             <h2 id="apps-title">{ko ? "출시 앱 소개" : "Our apps"}</h2>
             <div>
-              <a href="/lumi-bloom/">
+              <a href={lumiBloomLinks(locale).page}>
                 <Image src="/lumi-bloom/bloom-512.png" alt="" width={80} height={80} unoptimized />
                 <span><strong>LUMI BLOOM</strong>
                   {ko ? "빛의 길을 잇고 나만의 정원을 가꿔 보세요." : "Connect paths of light and grow your garden."}

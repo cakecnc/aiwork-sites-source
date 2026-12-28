@@ -96,6 +96,10 @@
   height: 18px;
 }
 #showcase .learn {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--green);
   font-weight: 550;
 }
@@ -964,6 +968,7 @@
   font-weight: 700;
 }
 #showcase a.download-link {
+  min-height: 44px;
   color: white;
 }
 #showcase .learn:hover {
@@ -975,6 +980,8 @@
   padding-top: 23px;
 }
 #showcase summary {
+  min-height: 44px;
+  padding-block: 9px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1127,6 +1134,8 @@
   }
 }
 #showcase .chathead .play {
+  min-height: 46px;
+  min-width: 44px;
   margin-inline-start: auto;
   background: var(--btn);
   color: white;
@@ -1167,8 +1176,8 @@
     grid-template-columns: 1fr;
   }
   #showcase .chathead .play {
-    padding: 1px 5px;
-    font-size: 10px;
+    padding: 6px 12px;
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

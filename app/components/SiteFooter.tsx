@@ -1,15 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { messages } from "../i18n";
 import { useSitePreferences } from "../preferences";
 import { DONATION_URL, SUPPORT_EMAIL } from "../site-config";
-import { headings, labels } from "../showcase/copy";
+import { headings, labels, lumiBloomLinks } from "../showcase/copy";
 
 export const shakespeareNotice =
   "As Shakespeare reminds us, “What’s past is prologue.” In that spirit, certain portions of this document have been prepared with reference to AI-assisted materials. All rights, licenses, and editorial responsibility pertaining to this work are retained by its author, SJ.L, Director of Planning.";
 
 export default function SiteFooter() {
   const { locale } = useSitePreferences();
+  const lumi = lumiBloomLinks(locale);
   const ui = labels[locale],
     copy = messages[locale],
     text = headings[locale];
@@ -36,10 +38,10 @@ export default function SiteFooter() {
         </a>
       </div>
       <div className="routes game-links">
-        <a href="/#apps">{locale === "ko" ? "출시 앱 소개" : "Our apps"}</a>
+        <Link href="/#apps" prefetch={false}>{locale === "ko" ? "출시 앱 소개" : "Our apps"}</Link>
         <a href="/stitch-the-sea/">{locale === "ko" ? "수평선을 꿰매다" : "Stitch the Sea"}</a>
-        <a href="/lumi-bloom/">LUMI BLOOM · iOS &amp; Android</a>
-        <a href="https://apps.apple.com/kr/app/id6848120388">App Store ↗</a>
+        <a href={lumi.page}>LUMI BLOOM · iOS &amp; Android</a>
+        <a href={lumi.store}>App Store ↗</a>
         <a href="/lumi-bloom/ios/">
           iPhone · iPad {locale === "ko" ? "지원" : "Support"}
         </a>
