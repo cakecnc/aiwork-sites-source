@@ -209,11 +209,9 @@ function InternationalBody({
           <div className="detail-actions">
             <a
               className="primary-button"
-              href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-                "AIWORK release update",
-              )}`}
+              href="/contact/#support"
             >
-              {copy.cta.releaseAlert} <span>↗</span>
+              {copy.nav.contact} <span>›</span>
             </a>
             <Link className="secondary-button" href="/how-to-use">
               {copy.workflow.eyebrow}
@@ -227,7 +225,7 @@ function InternationalBody({
             <p>{copy.payments.supportDescription}</p>
           </div>
           <address>
-            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+            <span>{SUPPORT_EMAIL}</span>
             <a href="tel:+82806647077">+82-80-664-7077</a>
           </address>
         </section>
@@ -455,7 +453,7 @@ function FreeMacDownload({ ko }: { ko: boolean }) {
             <h2>{ko ? "작업 폴더 관리" : "Your local workspace"}</h2>
             <p>{ko ? "로그인 세션과 작업 자료는 Mac에 저장될 수 있습니다. 작업 문서는 일반 텍스트로 남을 수 있으며 프로필 삭제 후에도 남을 수 있습니다. 본인만 접근할 수 있는 폴더를 선택하세요." : "Login sessions and work data may be saved on your Mac. Documents may remain in plain text even after profile deletion. Choose a private workspace."}</p>
           </div>
-          </section><section className="detail-actions"><a className="primary-button" href="/how-to-use">{ko?"사용법 보기":"View guide"} ›</a><a className="secondary-button" href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
+          </section><section className="detail-actions"><a className="primary-button" href="/how-to-use">{ko?"사용법 보기":"View guide"} ›</a><a className="secondary-button" href="/contact/#support">{ko?"제품 문의":"Product support"} ›</a>
         </section>
       </article>
       <SiteFooter />

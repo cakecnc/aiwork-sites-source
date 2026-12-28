@@ -275,7 +275,7 @@ export default function PrivacyPolicy() {
             <p>
               운영 주체: 주식회사 씨엔씨코퍼레이션(AIWORK) · 개인정보 문의:
               {" "}
-              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+              {SUPPORT_EMAIL}
               {" "}· 공식 홈페이지: <Link href="/">https://aiwork.to</Link>
             </p>
           </div>
@@ -331,7 +331,7 @@ export default function PrivacyPolicy() {
             </li>
           </ul>
           <p>
-            Contact: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+            Contact: {SUPPORT_EMAIL}
             {" "}· Policy version {policyVersion} · Effective {effectiveDate}
           </p>
         </section>

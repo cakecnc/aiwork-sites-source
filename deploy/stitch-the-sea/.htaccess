@@ -1,4 +1,5 @@
 RewriteEngine On
+RewriteOptions InheritBefore
 RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
 RewriteRule ^(index\.html)?$ en.html [END]
 RewriteCond %{QUERY_STRING} (^|&)lang=ja(&|$)

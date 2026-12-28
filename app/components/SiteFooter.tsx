@@ -49,7 +49,9 @@ export default function SiteFooter() {
         원미구 부천로198번길 36 (춘의테크노파크 102-208)
         <br />
         <a href="tel:+82806647077">+82-80-664-7077</a> ·{" "}
-        <a href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
+        <a href="/contact/#support">
+          {locale === "ko" ? "제품 문의" : "Product support"}
+        </a>{" "}· {SUPPORT_EMAIL}
       </address>
       <div className="ccLinks">
         <a
