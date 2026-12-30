@@ -14,6 +14,8 @@ const routes = [
   "/hashcat",
   ...Object.values(lumiBloomPages),
   "/stitch-the-sea/",
+  "/gwimunrok/",
+  ...["en", "ja", "zh-Hans", "zh-Hant"].map((lang) => `/gwimunrok/${lang}/`),
   ...["en", "ja", "zh-Hans", "zh-Hant"].map((lang) => `/stitch-the-sea/?lang=${lang}`),
   "/lumi-bloom/ios/",
   "/privacy",

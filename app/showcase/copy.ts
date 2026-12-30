@@ -77,6 +77,17 @@ export const headings: Record<
 };
 export const shot = "/images/product/free-mac-b20.webp";
 
+const gwimunrok = {
+  ko: { language: "ko", name: "귀문록", label: "출시 예정", page: "/gwimunrok/" },
+  en: { language: "en", name: "Ghost Ledger", label: "Coming soon", page: "/gwimunrok/en/" },
+  ja: { language: "ja", name: "鬼門録", label: "近日公開", page: "/gwimunrok/ja/" },
+  "zh-CN": { language: "zh-Hans", name: "鬼门录", label: "即将推出", page: "/gwimunrok/zh-Hans/" },
+} as const;
+
+export function gwimunrokLinks(locale: Locale) {
+  return gwimunrok[locale === "ko" || locale === "ja" || locale === "zh-CN" ? locale : "en"];
+}
+
 export const lumiBloomPages = {
   ko: "/lumi-bloom/",
   en: "/lumi-bloom/?lang=en",

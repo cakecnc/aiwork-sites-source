@@ -8,7 +8,7 @@ import SiteFooter from "../components/SiteFooter";
 import { mountMotion } from "./motion";
 import "./landing.css";
 
-import { headings, labels, lumiBloomLinks, shot } from "./copy";
+import { gwimunrokLinks, headings, labels, lumiBloomLinks, shot } from "./copy";
 function lines(text: string) {
   const [first, second] = text.split("\n");
   return second ? (
@@ -147,6 +147,7 @@ function Product({ locale, back }: { locale: Locale; back: boolean }) {
 
 export default function Showcase() {
   const { locale } = useSitePreferences();
+  const game = gwimunrokLinks(locale);
   const ko = locale === "ko",
     ui = labels[locale],
     text = headings[locale],
@@ -280,11 +281,11 @@ export default function Showcase() {
               Hashcat <span>↗</span>
             </a>
             <a href="#apps">
-              {ko ? "출시 앱 소개" : "Our apps"} <span>↓</span>
+              {ko ? "앱 소개" : "Our apps"} <span>↓</span>
             </a>
           </section>
           <section className="limit app-gallery" id="apps" aria-labelledby="apps-title">
-            <h2 id="apps-title">{ko ? "출시 앱 소개" : "Our apps"}</h2>
+            <h2 id="apps-title">{ko ? "앱 소개" : "Our apps"}</h2>
             <div>
               <a href={lumiBloomLinks(locale).page}>
                 <Image src="/lumi-bloom/bloom-512.png" alt="" width={80} height={80} unoptimized />
@@ -296,6 +297,12 @@ export default function Showcase() {
                 <Image src="/stitch-the-sea/tv-ko.jpg" alt="" width={80} height={80} unoptimized />
                 <span><strong>{ko ? "수평선을 꿰매다" : "Stitch the Sea"}</strong>
                   {ko ? "달빛 아래 수평선을 움직이는 100개의 퍼즐." : "Shape the moonlit horizon across 100 puzzles."}
+                </span><span aria-hidden="true">↗</span>
+              </a>
+              <a href={game.page} dir="ltr" lang={game.language}>
+                <Image src="/gwimunrok/fox.png" alt="" width={80} height={80} unoptimized />
+                <span><strong>{game.name}</strong>
+                  {game.label} · iPhone &amp; iPad
                 </span><span aria-hidden="true">↗</span>
               </a>
             </div>

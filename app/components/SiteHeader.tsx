@@ -67,7 +67,7 @@ export default function SiteHeader({
     ["research", "/research", "Research"],
     ["hashcat", "/hashcat", "Hashcat"],
     ["apps", "/#apps", {
-      ko: "출시 앱 소개", en: "Our apps", ja: "アプリ紹介", "zh-CN": "应用介绍",
+      ko: "앱 소개", en: "Our apps", ja: "アプリ紹介", "zh-CN": "应用介绍",
       ar: "تطبيقاتنا", es: "Apps", fr: "Nos applis", de: "Unsere Apps",
     }[locale]],
     [

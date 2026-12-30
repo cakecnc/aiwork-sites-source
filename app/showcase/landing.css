@@ -1151,7 +1151,15 @@
 }
 #showcase .app-gallery { scroll-margin-top: 108px; padding-block: 26px 56px; }
 #showcase .app-gallery h2 { margin-bottom: 20px; font-size: clamp(23px, 3vw, 34px); }
-#showcase .app-gallery > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+#showcase .app-gallery > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#showcase .app-gallery a > span { overflow-wrap: anywhere; }
+@media (max-width: 1060px) {
+  #showcase .app-gallery > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #showcase .app-gallery a:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  #showcase .app-gallery > div { grid-template-columns: minmax(0, 1fr); }
+}
 #showcase .app-gallery a { display: flex; align-items: center; background: var(--white); padding: clamp(14px, 2vw, 28px); gap: 16px; border-radius: 20px; line-height: 1.55; word-break: keep-all; }
 #showcase .app-gallery img { width: clamp(54px, 8vw, 80px); aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 21%; }
 #showcase .app-gallery strong { display: block; margin-bottom: 4px; font-size: clamp(18px, 2vw, 24px); }

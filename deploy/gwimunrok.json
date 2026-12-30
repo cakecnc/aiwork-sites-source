@@ -1,0 +1,442 @@
+{
+  "ko": {
+    "title": "귀문록",
+    "subtitle": "마지막 이름",
+    "names": [
+      "윤결",
+      "연화",
+      "무진",
+      "솔비",
+      "묵영"
+    ],
+    "pass": "장승고개",
+    "lang": "한국어",
+    "home": "앱 소개",
+    "skip": "본문으로",
+    "language": "언어",
+    "support": "고객지원",
+    "privacy": "개인정보 처리방침",
+    "announcement": "출시 예정",
+    "tagline": "흰 여우가 내려놓은 빈 이름표.\n열 고개 너머, 누구의 이름이 남을까요?",
+    "description": "흰 여우와 열 고개를 넘는 한국 설화 액션 게임. 다섯 인물 중 한 명을 골라 장승고개의 세 보스에게 도전하세요.",
+    "screens": "게임 화면 보기",
+    "play": "전투",
+    "heroes": "인물",
+    "journey": "무료 범위와 해금",
+    "strike": "붉은 선을 벗어나, 반격할 순간을 찾으세요",
+    "guide": "금줄장사가 줄을 당길 때 발밑을 보세요. 붉은 예고선 사이로 비켜섰다가 공격이 지나간 자리를 파고드세요.",
+    "gallery": "실제 게임 화면",
+    "enlarge": "화면 크게 보기",
+    "combat": "장승고개에서의 전투",
+    "close": "닫기",
+    "roster": "누구와 고개를 넘을까요?",
+    "rosterIntro": "같은 적이라도 손에 든 무기에 따라 거리를 달리 잡아야 합니다.",
+    "weapons": [
+      "검",
+      "부채",
+      "월도",
+      "활",
+      "사슬"
+    ],
+    "pick": "인물을 고르면 다른 옷차림도 볼 수 있습니다.",
+    "outfit": "옷차림 바꾸기",
+    "look": "옷차림",
+    "freeTitle": "첫 고개는 끝까지 무료",
+    "freeText": "장승고개 세 챕터에서 금줄장사, 돌무덤 파수꾼, 외눈장승을 차례로 만납니다. 마지막 외눈장승은 모습을 두 번 바꾸며 세 단계로 공격합니다. 보상과 이야기 선택까지 무료입니다.",
+    "unlockTitle": "한 번의 구매로 남은 여정 열기",
+    "unlockText": "2~10지역과 ‘오늘의 세 고개’, ‘열 문 연전’, ‘끝없는 밤’이 함께 열립니다. 구독은 없습니다. 결제 전 앱에서 현지 가격을 확인할 수 있습니다.",
+    "supportText": "기기 모델과 앱 버전, 문제가 생긴 장면을 알려주세요. 비밀번호와 결제 정보는 보내지 마세요.",
+    "help": "문의하기",
+    "faq": [
+      [
+        "해금 안내가 뜨면 바로 결제되나요?",
+        "장승고개를 마치고 ‘다음 고개’를 누르면 저장 후 안내가 열립니다. ‘나중에’를 누르면 여정을 유지한 채 첫 화면으로 돌아갑니다. 구매할 때는 Apple의 확인을 거칩니다."
+      ],
+      [
+        "구매한 지역을 다시 여는 방법은?",
+        "구입할 때 사용한 Apple 계정으로 로그인하고 첫 화면 왼쪽 위의 해금 버튼을 누른 뒤 ‘구매 복원’을 선택하세요. 복원하면 해금 여부를 다시 확인합니다. 기기에 저장된 여정은 별도로 관리됩니다."
+      ],
+      [
+        "진행 상황을 다른 기기로 옮기려면?",
+        "기존 기기에서 ‘기록 내보내기’로 저장한 파일을 보관하세요. 새 기기에서 ‘기록 가져오기’를 선택해 파일을 불러오세요. 가져오기 전에는 새 기기의 기록도 따로 보관하세요."
+      ]
+    ],
+    "policy": [
+      [
+        "기기에 저장하는 정보",
+        "C&C Corporation의 귀문록은 회원 가입 없이 플레이할 수 있습니다. 여정, 장비, 설정과 도전 기록을 기기에 저장합니다. 운영사 서버로 게임 기록이나 개인 정보를 전송하지 않으며 광고, 행동 추적, 제3자 분석 도구를 사용하지 않습니다."
+      ],
+      [
+        "저장 기간과 삭제",
+        "기기의 앱 데이터는 사용자가 삭제할 때까지 보관됩니다. 기기에서 앱과 데이터를 삭제하면 그 기기의 여정도 사라집니다. 직접 내보낸 파일과 기기 백업은 각 저장 위치에서 관리하거나 삭제할 수 있습니다."
+      ],
+      [
+        "구매와 복원",
+        "Apple이 결제와 구매 이력을 관리합니다. 앱은 StoreKit에서 확인한 거래로 해금 권한을 판단합니다. 운영사는 카드 번호나 Apple 계정의 비밀번호를 받지 않습니다. 기기에서 앱 데이터를 삭제해도 Apple의 구매 이력은 유지됩니다."
+      ],
+      [
+        "외부 페이지와 문의",
+        "앱에서 이 페이지를 열면 기기의 브라우저로 이동합니다. 문의할 때 직접 제공한 회신 주소와 내용은 답변 목적으로만 사용하며 처리 후 법령에 따른 보관 의무가 있는 경우를 제외하고 삭제합니다. 문의 내역의 열람, 정정, 삭제나 동의 철회는 아래 주소로 요청하세요."
+      ]
+    ],
+    "apple": "Apple 개인정보 처리방침",
+    "updated": "시행일",
+    "license": "글꼴 사용 조건",
+    "backTop": "맨 위로",
+    "privacyContact": "개인정보 문의",
+    "caption": "기기별 게임 화면",
+    "tease": "장부에서 이름이 지워지면, 그를 기억하던 사람들까지 사라집니다."
+  },
+  "en-US": {
+    "title": "Ghost Ledger",
+    "subtitle": "The Last Name",
+    "names": [
+      "Yun-gyeol",
+      "Yeonhwa",
+      "Mujin",
+      "Solbi",
+      "Mukyeong"
+    ],
+    "pass": "Jangseung Pass",
+    "lang": "English",
+    "home": "Our apps",
+    "skip": "Skip to content",
+    "language": "Language",
+    "support": "Support",
+    "privacy": "Privacy policy",
+    "announcement": "Coming soon",
+    "tagline": "A white fox leaves a blank name tag.\nWhose name awaits beyond the ten gates?",
+    "description": "Follow a white fox through ten regions in an action game inspired by Korean folklore. Choose a hero and face three bosses at Jangseung Pass.",
+    "screens": "See the game",
+    "play": "Combat",
+    "heroes": "Heroes",
+    "journey": "Free play and unlock",
+    "strike": "Step outside the red lines. Strike back.",
+    "guide": "When the Ward-Rope Strongman pulls his rope taut, watch the ground. Dodge into a gap in the red lines and move in as his attack passes.",
+    "gallery": "In-game screenshots",
+    "enlarge": "Enlarge screenshot",
+    "combat": "Battle at Jangseung Pass",
+    "close": "Close",
+    "roster": "Who will cross the pass?",
+    "rosterIntro": "Close in with a sword or keep your distance with a bow. Each weapon changes how you approach a fight.",
+    "weapons": [
+      "Sword",
+      "Fan",
+      "Glaive",
+      "Bow",
+      "Chain"
+    ],
+    "pick": "Select a hero to see their other outfits.",
+    "outfit": "Change outfit",
+    "look": "Outfit",
+    "freeTitle": "Play the entire first region for free",
+    "freeText": "Face the Ward-Rope Strongman, the Cairn Keeper and the One-Eyed Jangseung across three chapters. The final boss changes form and tactics twice. Play all three phases and make your reward and story choices for free.",
+    "unlockTitle": "One purchase for the rest of the journey",
+    "unlockText": "Unlock regions 2–10 and three trials, Three passes today, Ten guardians and Endless night. There is no subscription. Check the local price in the app before you buy.",
+    "supportText": "Please include your device model, app version and where the problem occurred. Keep passwords and payment details private.",
+    "help": "Contact support",
+    "faq": [
+      [
+        "Does the unlock screen start a purchase?",
+        "No. After Jangseung Pass, select Next pass to see the offer after your game is saved. Not now takes you back to the title screen and keeps your journey. Apple asks for confirmation before a purchase."
+      ],
+      [
+        "How do I restore my purchase?",
+        "Sign in with the Apple Account used for the purchase. Select the unlock button at the top left of the title screen, then Restore Purchases. This checks access to the full game. Journey saves are stored separately on your device."
+      ],
+      [
+        "How can I move a journey to another device?",
+        "Use Export save on the original device. Keep a copy of the file, then choose Import save on the new device. Back up any existing journey on the new device before importing."
+      ]
+    ],
+    "policy": [
+      [
+        "Data on your device",
+        "Ghost Ledger by C&C Corporation requires no game account. Your journey, gear, preferences and trial records stay on your device. The app sends no play records or personal data to our servers and uses no ads, tracking or third-party analytics."
+      ],
+      [
+        "Retention and deletion",
+        "Local game data stays on the device until removed. Deleting the app and its data removes the journey on that device. You can manage exported files and device backups separately where you keep them."
+      ],
+      [
+        "Purchases and restoration",
+        "Apple processes payments and keeps the purchase history. The app checks verified StoreKit transactions for access. We do not receive card numbers or Apple Account passwords. Deleting local app data does not erase purchase history with Apple."
+      ],
+      [
+        "External pages and support",
+        "Opening this page from the app uses your browser. We use the reply address and message you provide to answer your inquiry and delete them when it is resolved unless retention is required by law. Email us below to request access, correction or deletion of support records or withdraw consent."
+      ]
+    ],
+    "apple": "Apple Privacy Policy",
+    "updated": "Effective",
+    "license": "Font licenses",
+    "backTop": "Back to top",
+    "privacyContact": "Privacy inquiries",
+    "caption": "Choose a device",
+    "tease": "When a name fades from the ledger, everyone who remembers that person vanishes too."
+  },
+  "ja": {
+    "title": "鬼門録",
+    "subtitle": "最後の名",
+    "names": [
+      "ユンギョル",
+      "ヨンファ",
+      "ムジン",
+      "ソルビ",
+      "ムギョン"
+    ],
+    "pass": "道祖神の峠",
+    "lang": "日本語",
+    "home": "アプリ紹介",
+    "skip": "本文へ",
+    "language": "言語",
+    "support": "サポート",
+    "privacy": "プライバシーポリシー",
+    "announcement": "近日公開",
+    "tagline": "白狐が残した、白紙の名札。\n十の峠の先に残るのは、誰の名か。",
+    "description": "韓国の伝承をもとにしたアクションゲーム。五人から一人を選び、白狐とともに道祖神の峠で三体のボスに挑みましょう。",
+    "screens": "ゲーム画面を見る",
+    "play": "戦い方",
+    "heroes": "登場人物",
+    "journey": "無料の範囲と解放",
+    "strike": "赤い線をかわして、反撃へ",
+    "guide": "しめ縄がぴんと張ったら、足元を見ましょう。赤い予告線の隙間に身をかわし、攻撃が過ぎた瞬間に踏み込みます。",
+    "gallery": "ゲーム画面",
+    "enlarge": "画面を拡大",
+    "combat": "道祖神の峠での戦闘",
+    "close": "閉じる",
+    "roster": "誰と峠を越えますか？",
+    "rosterIntro": "剣を手に間合いを詰めるか、弓で遠くから狙うか。武器によって戦う距離が変わります。",
+    "weapons": [
+      "剣",
+      "扇",
+      "偃月刀",
+      "弓",
+      "鎖"
+    ],
+    "pick": "人物を選ぶと、別の衣装を見ることができます。",
+    "outfit": "衣装を変える",
+    "look": "衣装",
+    "freeTitle": "最初の峠は最後まで無料",
+    "freeText": "道祖神の峠には三つの章があり、それぞれの章にボスが待ち受けます。最後のボスは姿と攻撃を二度変えます。三段階すべての戦いと、報酬や物語の選択まで無料で楽しめます。",
+    "unlockTitle": "一度の購入で旅の続きを",
+    "unlockText": "第2〜10地域と「今日の三つの峠」「十門連戦」「終わらぬ夜」の三つの試練を解放します。定期購入はありません。購入前にアプリでお住まいの地域の価格をご確認ください。",
+    "supportText": "端末の機種、アプリのバージョンと問題が起きた場面をお知らせください。パスワードや決済情報は送らないでください。",
+    "help": "お問い合わせ",
+    "faq": [
+      [
+        "案内画面を開くと課金されますか？",
+        "道祖神の峠を越えた後、次の峠を選ぶと、旅が保存されてから案内が開きます。購入を見送っても記録は残ります。購入にはAppleの確認が必要です。"
+      ],
+      [
+        "購入した地域をもう一度開くには？",
+        "購入時のApple Accountでサインインし、タイトル画面左上の解放ボタンから「購入を復元」を選んでください。購入済みの権利を確認します。旅の記録は端末に別途保存されます。"
+      ],
+      [
+        "別の端末に旅を移すには？",
+        "元の端末で「記録を書き出す」を使い、ファイルを保管します。移行先でも先に記録を控えてから「記録を取り込む」でファイルを選んでください。"
+      ]
+    ],
+    "policy": [
+      [
+        "端末に保存する情報",
+        "C&C Corporationの『鬼門録』はゲーム用アカウントの登録が不要です。旅、装備、設定、試練の記録は端末内に保存されます。ゲームの記録や個人情報は当社のサーバーに送信しません。広告、行動追跡、第三者の分析ツールは使用しません。"
+      ],
+      [
+        "保管と削除",
+        "端末内のデータは削除するまで残ります。アプリとそのデータを削除すると、その端末の旅の記録も消えます。書き出したファイルや端末のバックアップはそれぞれの保存先で管理、削除してください。"
+      ],
+      [
+        "購入と復元",
+        "決済と購入履歴はAppleが管理します。アプリはStoreKitで検証した取引に基づき利用権を確認します。当社はカード番号やApple Accountのパスワードを受け取りません。端末のアプリデータを消してもAppleの購入履歴は残ります。"
+      ],
+      [
+        "外部ページとお問い合わせ",
+        "このページは端末のブラウザで開きます。お問い合わせ時の返信先と内容は回答のためだけに使用し、法令による保管義務がある場合を除き、対応後に削除します。開示、訂正、削除、同意の撤回については下記までご連絡ください。"
+      ]
+    ],
+    "apple": "Appleのプライバシーポリシー",
+    "updated": "施行日",
+    "license": "フォントのライセンス",
+    "backTop": "ページの先頭へ",
+    "privacyContact": "個人情報に関するお問い合わせ",
+    "caption": "デバイス別のゲーム画面",
+    "tease": "帳簿から人の名が消えると、その人を覚えていた者まで消えてしまう。"
+  },
+  "zh-Hans": {
+    "title": "鬼门录",
+    "subtitle": "最后的名字",
+    "names": [
+      "尹玦",
+      "莲花",
+      "武镇",
+      "松雨",
+      "墨影"
+    ],
+    "pass": "长栍岭",
+    "lang": "简体中文",
+    "home": "应用介绍",
+    "skip": "跳到正文",
+    "language": "语言",
+    "support": "客户支持",
+    "privacy": "隐私政策",
+    "announcement": "即将推出",
+    "tagline": "白狐留下了一块空白名牌。\n越过十道关，还会留下谁的名字？",
+    "description": "在这款取材于韩国民间传说的动作游戏中，从五位角色中选择一位，跟着白狐踏上旅途，挑战长栍岭的三位首领。",
+    "screens": "查看游戏画面",
+    "play": "战斗",
+    "heroes": "角色",
+    "journey": "免费内容与解锁",
+    "strike": "避开红线，抓住反击时机",
+    "guide": "绳索绷紧时，请留意脚下。侧身闪到红色预警线之间的空隙，等攻击掠过，立刻上前反击。",
+    "gallery": "游戏实机画面",
+    "enlarge": "放大画面",
+    "combat": "长栍岭之战",
+    "close": "关闭",
+    "roster": "你会带谁越过山岭？",
+    "rosterIntro": "握剑贴身迎战，或是张弓远射。选择武器，也就选定了合适的交战距离。",
+    "weapons": [
+      "剑",
+      "扇",
+      "偃月刀",
+      "弓",
+      "锁链"
+    ],
+    "pick": "选择角色，查看其他服装。",
+    "outfit": "更换服装",
+    "look": "服装",
+    "freeTitle": "第一道关全程免费",
+    "freeText": "长栍岭有三个小章，每章都有一位首领。最后的独眼长栍会两次改变外形和招式。战斗的三个阶段、奖励和剧情选择均可免费体验。",
+    "unlockTitle": "一次购买，开启后续旅程",
+    "unlockText": "一次 App 内购买即可解锁第2至10区域，以及“今日三关”“十门连战”和“无尽之夜”三项挑战。无订阅项目。购买前可在游戏内查看当地价格。",
+    "supportText": "请提供设备型号、应用版本以及发生问题时的场景。请勿发送密码或付款信息。",
+    "help": "联系我们",
+    "faq": [
+      [
+        "打开解锁页面就会扣费吗？",
+        "不会。通过长栍岭后，点按“下一道关”，旅程存档完成后才会显示解锁页面。选择稍后再说会保留存档并返回标题画面，购买需通过 Apple 确认。"
+      ],
+      [
+        "如何恢复已购买的区域？",
+        "登录购买时使用的 Apple 账户，点按标题画面左上角的解锁按钮，选择“恢复购买”。这会重新验证解锁权限。旅程存档单独保存在设备上。"
+      ],
+      [
+        "怎样将旅程转移至另一台设备？",
+        "在原设备上选择“导出存档”，保存文件。请先备份新设备上的存档，再选择“导入存档”并打开文件。"
+      ]
+    ],
+    "policy": [
+      [
+        "设备上的数据",
+        "C&C Corporation 的《鬼门录》无需注册游戏账户。旅程、装备、设置和挑战记录保存在设备上。游戏不会向我们的服务器发送游戏记录或个人信息，也不使用广告、行为跟踪或第三方分析工具。"
+      ],
+      [
+        "保留与删除",
+        "本地数据会保留至删除为止。从设备中删除应用及其数据会一并删除该设备上的旅程。导出的文件和设备备份可在各自的保存位置管理或删除。"
+      ],
+      [
+        "购买与恢复",
+        "Apple 处理付款并管理购买记录。游戏依据 StoreKit 验证的交易确认使用权限。我们不会收到银行卡号或 Apple 账户密码。删除本地应用数据不会清除 Apple 的购买记录。"
+      ],
+      [
+        "外部网页与咨询",
+        "从游戏打开本页时会使用设备的浏览器。您主动提供的回信地址和咨询内容仅用于答复，处理完毕后即删除，法律要求保留的情况除外。若需查阅、更正、删除咨询记录或撤回同意，请通过下方邮箱联系我们。"
+      ]
+    ],
+    "apple": "Apple 隐私政策",
+    "updated": "生效日期",
+    "license": "字体许可",
+    "backTop": "返回顶部",
+    "privacyContact": "隐私咨询",
+    "caption": "选择设备",
+    "tease": "每当账簿上的一个名字消失，记得这个人的人也会随之消失。"
+  },
+  "zh-Hant": {
+    "title": "鬼門錄",
+    "subtitle": "最後的名字",
+    "names": [
+      "尹玦",
+      "蓮花",
+      "武鎮",
+      "松雨",
+      "墨影"
+    ],
+    "pass": "長栍嶺",
+    "lang": "繁體中文",
+    "home": "應用程式介紹",
+    "skip": "跳到內文",
+    "language": "語言",
+    "support": "客戶支援",
+    "privacy": "隱私權政策",
+    "announcement": "即將推出",
+    "tagline": "白狐留下了一塊空白的名牌。\n越過十道關，還會留下誰的名字？",
+    "description": "在這款取材自韓國民間傳說的動作遊戲中，從五名角色中選一位，跟著白狐踏上旅程，挑戰長栍嶺的三位頭目。",
+    "screens": "查看遊戲畫面",
+    "play": "戰鬥",
+    "heroes": "角色",
+    "journey": "免費內容與解鎖",
+    "strike": "閃開紅線，把握反擊時機",
+    "guide": "繩索繃緊時，留意腳下。側身閃進紅色警示線之間的空隙，等攻擊掠過，立刻上前反擊。",
+    "gallery": "遊戲畫面",
+    "enlarge": "放大畫面",
+    "combat": "長栍嶺之戰",
+    "close": "關閉",
+    "roster": "你想和誰一起翻越山嶺？",
+    "rosterIntro": "握劍近身迎戰，或是張弓遠射。不同的武器，各有適合的交戰距離。",
+    "weapons": [
+      "劍",
+      "扇",
+      "偃月刀",
+      "弓",
+      "鎖鏈"
+    ],
+    "pick": "選擇角色，看看其他服裝。",
+    "outfit": "更換服裝",
+    "look": "服裝",
+    "freeTitle": "第一道關全程免費",
+    "freeText": "長栍嶺有三個小章，每章都有一位頭目。最後的獨眼長栍會兩次改變外形和招式。三個戰鬥階段、獎勵和劇情選擇都能免費體驗。",
+    "unlockTitle": "一次購買，開啟後續旅程",
+    "unlockText": "一次 App 內購買即可解鎖第2至10區域，以及「今日三關」、「十門連戰」和「無盡之夜」三項挑戰。無訂閱項目。購買前可在遊戲內查看當地價格。",
+    "supportText": "請提供裝置型號、App 版本與發生問題時的畫面。請勿傳送密碼或付款資訊。",
+    "help": "聯絡我們",
+    "faq": [
+      [
+        "開啟解鎖頁面就會扣款嗎？",
+        "不會。通過長栍嶺後，點選「下一道關」，旅程存檔完成後才會顯示解鎖頁面。選擇稍後再說會保留存檔並返回標題畫面，購買須經 Apple 確認。"
+      ],
+      [
+        "如何回復已購買的區域？",
+        "登入購買時使用的 Apple 帳號，點選標題畫面左上角的解鎖按鈕，再選擇「回復購買項目」。這會重新驗證解鎖權限。旅程存檔另存於裝置上。"
+      ],
+      [
+        "如何將旅程移至其他裝置？",
+        "在原本的裝置上選擇「匯出存檔」，保存檔案。請先備份新裝置上的存檔，再選擇「匯入存檔」並開啟檔案。"
+      ]
+    ],
+    "policy": [
+      [
+        "裝置上的資料",
+        "C&C Corporation 的《鬼門錄》無須註冊遊戲帳號。旅程、裝備、設定與挑戰紀錄保存在裝置上。遊戲不會將遊戲紀錄或個人資料傳送至我們的伺服器，也不使用廣告、行為追蹤或第三方分析工具。"
+      ],
+      [
+        "保留與刪除",
+        "本機資料會保留至刪除為止。從裝置移除 App 及其資料會一併刪除該裝置上的旅程。匯出的檔案與裝置備份可在各自的儲存位置管理或刪除。"
+      ],
+      [
+        "購買與回復",
+        "Apple 處理付款並管理購買紀錄。遊戲依據 StoreKit 驗證的交易確認使用權限。我們不會收到信用卡號或 Apple 帳號密碼。刪除本機 App 資料不會清除 Apple 的購買紀錄。"
+      ],
+      [
+        "外部網頁與諮詢",
+        "從遊戲開啟此頁時會使用裝置的瀏覽器。您主動提供的回信地址與諮詢內容僅用於回覆，處理完畢後即刪除，依法須保留的情況除外。若須查閱、更正、刪除諮詢紀錄或撤回同意，請透過下方信箱聯絡我們。"
+      ]
+    ],
+    "apple": "Apple 隱私權政策",
+    "updated": "生效日期",
+    "license": "字型授權",
+    "backTop": "回到頂端",
+    "privacyContact": "隱私權諮詢",
+    "caption": "選擇裝置",
+    "tease": "每當帳簿上的名字消失，就連記得那個人的人也會跟著消失。"
+  }
+}
