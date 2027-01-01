@@ -85,7 +85,7 @@ export function render(lang) {
     <section class="hero" aria-labelledby="game-title">
       <img class="art" src="/gwimunrok/moon.webp" width="1852" height="849" alt="" fetchpriority="high">
       <div class="cover">
-        <p class="platform">${t("announcement")} <span>·</span> iPhone &amp; iPad</p>
+        <p class="platform">${t("announcement")} <span>·</span> iPhone &amp; iPad<br>${t("androidPlatform")}</p>
         <h1 id="game-title"><span>${t("title")}</span> <small>${t("subtitle")}</small></h1>
         <p class="tagline">${t("tagline").replace("\n", "<br>")}</p>
         <a class="cta" href="#play">${t("screens")} <span aria-hidden="true">↓</span></a>
@@ -133,7 +133,11 @@ export function render(lang) {
     <section id="support" class="wrap lower" aria-labelledby="support-title">
       <div><p class="eyebrow">${t("title")}</p><h2 id="support-title">${t("support")}</h2></div>
       <div>
-        ${item.faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n        ")}
+        ${item.faq.map(([question, apple, android]) => `<details>
+          <summary>${esc(question)}</summary>
+          <p><strong>iPhone &amp; iPad</strong><br>${esc(apple)}</p>
+          <p><strong>Android</strong><br>${esc(android)}</p>
+        </details>`).join("\n        ")}
         <p>${t("supportText")}</p>
         <div class="links"><a href="mailto:${support}">${support}</a><a href="/contact/#support">${t("help")} ↗</a></div>
       </div>
@@ -142,13 +146,16 @@ export function render(lang) {
       <div>
         <p class="eyebrow">${t("title")}</p>
         <h2 id="privacy-title">${t("privacy")}</h2>
-        <p class="date">C&amp;C Corporation<br>${t("updated")} · <time datetime="2026-12-30">2026-12-30</time></p>
+        <p class="date">C&amp;C Corporation<br>${t("updated")} · <time datetime="2026-12-30">2026-12-30</time><br>${t("androidRevision")} · <time datetime="2027-01-01">2027-01-01</time></p>
         <div class="policy-languages" role="group" aria-label="${t("language")}">${focusLanguages(lang,"#privacy")}</div>
       </div>
       <div>
         ${item.policy.map(([h,p]) => `<h3>${esc(h)}</h3>\n        <p>${esc(p)}</p>`).join("\n        ")}
         <p>${t("privacyContact")} · <a href="mailto:${support}">${support}</a></p>
-        <a href="https://www.apple.com/legal/privacy/" rel="noreferrer">${t("apple")} ↗</a>
+        <div class="links">
+          <a href="https://www.apple.com/legal/privacy/" rel="noreferrer">${t("apple")} ↗</a>
+          <a href="${t("googleLink")}" rel="noreferrer">${t("google")} ↗</a>
+        </div>
       </div>
     </section>
   </main>

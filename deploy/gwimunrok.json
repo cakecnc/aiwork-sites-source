@@ -50,20 +50,23 @@
     "faq": [
       [
         "해금 안내가 뜨면 바로 결제되나요?",
-        "장승고개를 마치고 ‘다음 고개’를 누르면 저장 후 안내가 열립니다. ‘나중에’를 누르면 여정을 유지한 채 첫 화면으로 돌아갑니다. 구매할 때는 Apple의 확인을 거칩니다."
+        "장승고개를 마치고 ‘다음 고개’를 누르면 저장 후 안내가 열립니다. ‘나중에’를 누르면 여정을 유지한 채 첫 화면으로 돌아갑니다. 구매할 때는 Apple의 확인을 거칩니다.",
+        "해금 화면을 여는 것만으로는 결제되지 않습니다. Android에서는 Google Play에서 가격과 구매 계정을 확인한 뒤 결제를 진행합니다."
       ],
       [
         "구매한 지역을 다시 여는 방법은?",
-        "구입할 때 사용한 Apple 계정으로 로그인하고 첫 화면 왼쪽 위의 해금 버튼을 누른 뒤 ‘구매 복원’을 선택하세요. 복원하면 해금 여부를 다시 확인합니다. 기기에 저장된 여정은 별도로 관리됩니다."
+        "구입할 때 사용한 Apple 계정으로 로그인하고 첫 화면 왼쪽 위의 해금 버튼을 누른 뒤 ‘구매 복원’을 선택하세요. 복원하면 해금 여부를 다시 확인합니다. 기기에 저장된 여정은 별도로 관리됩니다.",
+        "구매에 사용한 Google 계정으로 Google Play에 로그인하고 첫 화면 왼쪽 위의 해금 버튼을 누른 뒤 ‘구매 복원’을 선택하세요. 구매한 지역은 같은 스토어에서 복원됩니다. 여정은 별도로 저장되며 Apple과 Google Play 간에는 구매가 이전되지 않습니다."
       ],
       [
         "진행 상황을 다른 기기로 옮기려면?",
-        "기존 기기에서 ‘기록 내보내기’로 저장한 파일을 보관하세요. 새 기기에서 ‘기록 가져오기’를 선택해 파일을 불러오세요. 가져오기 전에는 새 기기의 기록도 따로 보관하세요."
+        "기존 기기에서 ‘기록 내보내기’로 저장한 파일을 보관하세요. 새 기기에서 ‘기록 가져오기’를 선택해 파일을 불러오세요. 가져오기 전에는 새 기기의 기록도 따로 보관하세요.",
+        "여정은 이 기기에만 저장됩니다. ‘마지막 저장’에서 ‘기록 내보내기’를 선택하면 Android의 파일 선택기에서 .gwm 파일을 저장할 위치를 직접 정할 수 있습니다. 다른 기기에서는 ‘기록 가져오기’로 이 파일을 여세요. 해금 권한은 파일에 포함되지 않습니다."
       ]
     ],
     "policy": [
       [
-        "기기에 저장하는 정보",
+        "기기에 저장하는 정보 · iPhone & iPad",
         "C&C Corporation의 귀문록은 회원 가입 없이 플레이할 수 있습니다. 여정, 장비, 설정과 도전 기록을 기기에 저장합니다. 운영사 서버로 게임 기록이나 개인 정보를 전송하지 않으며 광고, 행동 추적, 제3자 분석 도구를 사용하지 않습니다."
       ],
       [
@@ -71,8 +74,28 @@
         "기기의 앱 데이터는 사용자가 삭제할 때까지 보관됩니다. 기기에서 앱과 데이터를 삭제하면 그 기기의 여정도 사라집니다. 직접 내보낸 파일과 기기 백업은 각 저장 위치에서 관리하거나 삭제할 수 있습니다."
       ],
       [
-        "구매와 복원",
+        "구매와 복원 · iPhone & iPad",
         "Apple이 결제와 구매 이력을 관리합니다. 앱은 StoreKit에서 확인한 거래로 해금 권한을 판단합니다. 운영사는 카드 번호나 Apple 계정의 비밀번호를 받지 않습니다. 기기에서 앱 데이터를 삭제해도 Apple의 구매 이력은 유지됩니다."
+      ],
+      [
+        "Android에서 기기에 저장하는 정보",
+        "귀문록은 게임 계정 없이 플레이할 수 있습니다. 여정, 장비, 설정과 도전 기록은 기기에 저장하며 씨엔씨코퍼레이션 서버로 전송하지 않습니다. 게임 플레이를 분석하는 광고·추적 도구는 사용하지 않습니다. Google Play의 결제 진단은 아래에 따로 설명합니다."
+      ],
+      [
+        "Android 저장 파일과 삭제",
+        "기록 내보내기를 직접 선택한 경우에만 Android의 파일 선택기에서 지정한 위치에 .gwm 사본이 만들어집니다. Android 설정에서 귀문록의 앱 데이터를 지우거나 앱을 삭제하면 기기의 여정과 설정이 사라집니다. 내보낸 파일은 저장한 폴더나 클라우드에서 따로 삭제하세요. 외부 저장소를 선택했다면 해당 서비스의 보관 정책이 적용됩니다."
+      ],
+      [
+        "Android에서 구매와 복원",
+        "Google Play가 결제를 처리하고 구매 내역을 관리합니다. 앱은 시작하거나 다시 열 때 Google Play에 보유한 상품을 조회합니다. 기기에서 구매 상태를 확인하고 필요할 때 구매 토큰으로 Google Play에 구매 완료를 알립니다. 씨엔씨코퍼레이션은 카드 번호, 계좌 정보나 Google 계정 비밀번호를 받지 않으며 자체 서버에 구매 내역을 저장하지 않습니다. 앱 데이터를 지워도 Google Play의 구매 내역은 남습니다."
+      ],
+      [
+        "Google Play 결제 서비스 진단",
+        "Google Play 결제 라이브러리는 서비스 작동과 오류를 진단하기 위해 결제 동작과 오류, 발생 시각, 앱 패키지명과 버전, 결제 연결에 쓰이는 임시 식별값을 Google에 보낼 수 있습니다. 기기 모델과 운영체제, 메모리 용량, 언어와 지역 설정, 시간대, 네트워크 유형, 이동통신사 코드도 포함될 수 있습니다."
+      ],
+      [
+        "진단 정보의 전송과 보관",
+        "진단 정보는 전송 전에 기기에 임시 저장될 수 있습니다. Android 앱은 평문 통신을 허용하지 않도록 설정했으며 진단 정보의 기본 전송 주소는 HTTPS를 사용합니다. Google의 정보 보관과 삭제 기준은 아래 Google 개인정보처리방침에서 확인하세요."
       ],
       [
         "외부 페이지와 문의",
@@ -85,7 +108,11 @@
     "backTop": "맨 위로",
     "privacyContact": "개인정보 문의",
     "caption": "기기별 게임 화면",
-    "tease": "장부에서 이름이 지워지면, 그를 기억하던 사람들까지 사라집니다."
+    "tease": "장부에서 이름이 지워지면, 그를 기억하던 사람들까지 사라집니다.",
+    "androidPlatform": "Android 휴대전화와 태블릿",
+    "androidRevision": "Android 안내 작성일",
+    "google": "Google 개인정보처리방침",
+    "googleLink": "https://policies.google.com/privacy?hl=ko"
   },
   "en-US": {
     "title": "Ghost Ledger",
@@ -138,20 +165,23 @@
     "faq": [
       [
         "Does the unlock screen start a purchase?",
-        "No. After Jangseung Pass, select Next pass to see the offer after your game is saved. Not now takes you back to the title screen and keeps your journey. Apple asks for confirmation before a purchase."
+        "No. After Jangseung Pass, select Next pass to see the offer after your game is saved. Not now takes you back to the title screen and keeps your journey. Apple asks for confirmation before a purchase.",
+        "Opening the unlock screen does not start a purchase. On Android, check the price and account in Google Play before confirming."
       ],
       [
         "How do I restore my purchase?",
-        "Sign in with the Apple Account used for the purchase. Select the unlock button at the top left of the title screen, then Restore Purchases. This checks access to the full game. Journey saves are stored separately on your device."
+        "Sign in with the Apple Account used for the purchase. Select the unlock button at the top left of the title screen, then Restore Purchases. This checks access to the full game. Journey saves are stored separately on your device.",
+        "Sign in to Google Play with the Google Account you used to buy the unlock. Select the unlock button at the top left of the title screen, then Restore Purchases. Saves are separate. Purchases can only be restored through the original store and do not transfer between Apple and Google Play."
       ],
       [
         "How can I move a journey to another device?",
-        "Use Export save on the original device. Keep a copy of the file, then choose Import save on the new device. Back up any existing journey on the new device before importing."
+        "Use Export save on the original device. Keep a copy of the file, then choose Import save on the new device. Back up any existing journey on the new device before importing.",
+        "Your journey stays on this device. Under Last save, choose Export save and use the Android file picker to select where to keep your .gwm file. On the other device, choose Import save and select the file. The file does not transfer your purchase."
       ]
     ],
     "policy": [
       [
-        "Data on your device",
+        "Data on your device · iPhone & iPad",
         "Ghost Ledger by C&C Corporation requires no game account. Your journey, gear, preferences and trial records stay on your device. The app sends no play records or personal data to our servers and uses no ads, tracking or third-party analytics."
       ],
       [
@@ -159,8 +189,28 @@
         "Local game data stays on the device until removed. Deleting the app and its data removes the journey on that device. You can manage exported files and device backups separately where you keep them."
       ],
       [
-        "Purchases and restoration",
+        "Purchases and restoration · iPhone & iPad",
         "Apple processes payments and keeps the purchase history. The app checks verified StoreKit transactions for access. We do not receive card numbers or Apple Account passwords. Deleting local app data does not erase purchase history with Apple."
+      ],
+      [
+        "Data on your Android device",
+        "You can play Ghost Ledger without a game account. Your journey, gear, preferences and trial records stay on your device. The game does not send these records to C&C Corporation or use advertising or tracking tools to analyze your play. Google Play billing diagnostics are described below."
+      ],
+      [
+        "Android save files and deletion",
+        "The game creates a .gwm copy only when you export a save and choose a destination in the Android file picker. Clearing the game's storage in Android settings or uninstalling the app removes your local journey and preferences. Delete exported copies separately from the folder or cloud service you chose. Each storage provider applies its own retention policy."
+      ],
+      [
+        "Purchases and restoration on Android",
+        "Google Play processes payments and keeps your purchase history. When you launch or return to the game, it asks Google Play which products you own. The game verifies purchases on your device and uses the purchase token to acknowledge completed purchases with Google Play when needed. C&C Corporation receives no card number, bank details or Google Account password and keeps no purchase history on its servers. Clearing app storage does not erase your purchase history in Google Play."
+      ],
+      [
+        "Google Play billing diagnostics",
+        "To diagnose billing issues, the Google Play Billing Library may send Google information about billing operations, errors and event times, the app package name and version, and a temporary billing client identifier. This may include your device model, operating system, memory capacity, language, region settings, time zone, network type and mobile carrier code."
+      ],
+      [
+        "Transmission and retention of diagnostics",
+        "Diagnostic events may be queued temporarily on your device. The Android app is configured to block cleartext traffic. The default destination for diagnostics uses HTTPS. See the Google Privacy Policy below for how Google retains and deletes information."
       ],
       [
         "External pages and support",
@@ -173,7 +223,11 @@
     "backTop": "Back to top",
     "privacyContact": "Privacy inquiries",
     "caption": "Choose a device",
-    "tease": "When a name fades from the ledger, everyone who remembers that person vanishes too."
+    "tease": "When a name fades from the ledger, everyone who remembers that person vanishes too.",
+    "androidPlatform": "Android phones and tablets",
+    "androidRevision": "Android notice prepared",
+    "google": "Google Privacy Policy",
+    "googleLink": "https://policies.google.com/privacy?hl=en"
   },
   "ja": {
     "title": "鬼門録",
@@ -226,20 +280,23 @@
     "faq": [
       [
         "案内画面を開くと課金されますか？",
-        "道祖神の峠を越えた後、次の峠を選ぶと、旅が保存されてから案内が開きます。購入を見送っても記録は残ります。購入にはAppleの確認が必要です。"
+        "道祖神の峠を越えた後、次の峠を選ぶと、旅が保存されてから案内が開きます。購入を見送っても記録は残ります。購入にはAppleの確認が必要です。",
+        "解放画面を開くだけでは課金されません。Android では Google Play で価格と購入アカウントを確認してから購入します。"
       ],
       [
         "購入した地域をもう一度開くには？",
-        "購入時のApple Accountでサインインし、タイトル画面左上の解放ボタンから「購入を復元」を選んでください。購入済みの権利を確認します。旅の記録は端末に別途保存されます。"
+        "購入時のApple Accountでサインインし、タイトル画面左上の解放ボタンから「購入を復元」を選んでください。購入済みの権利を確認します。旅の記録は端末に別途保存されます。",
+        "購入時の Google アカウントで Google Play にログインし、タイトル画面左上の解放ボタンから「購入を復元」を選んでください。旅の記録は別に保存されます。復元は購入したストアでのみ有効です。Apple と Google Play の間で購入を移行することはできません。"
       ],
       [
         "別の端末に旅を移すには？",
-        "元の端末で「記録を書き出す」を使い、ファイルを保管します。移行先でも先に記録を控えてから「記録を取り込む」でファイルを選んでください。"
+        "元の端末で「記録を書き出す」を使い、ファイルを保管します。移行先でも先に記録を控えてから「記録を取り込む」でファイルを選んでください。",
+        "旅の記録はこの端末に保存されます。「最終保存」で「記録を書き出す」を選び、Android のファイル選択画面で .gwm ファイルの保存先を指定できます。別の端末では「記録を取り込む」でそのファイルを開きます。購入した利用権はファイルに含まれません。"
       ]
     ],
     "policy": [
       [
-        "端末に保存する情報",
+        "端末に保存する情報 · iPhone & iPad",
         "C&C Corporationの『鬼門録』はゲーム用アカウントの登録が不要です。旅、装備、設定、試練の記録は端末内に保存されます。ゲームの記録や個人情報は当社のサーバーに送信しません。広告、行動追跡、第三者の分析ツールは使用しません。"
       ],
       [
@@ -247,8 +304,28 @@
         "端末内のデータは削除するまで残ります。アプリとそのデータを削除すると、その端末の旅の記録も消えます。書き出したファイルや端末のバックアップはそれぞれの保存先で管理、削除してください。"
       ],
       [
-        "購入と復元",
+        "購入と復元 · iPhone & iPad",
         "決済と購入履歴はAppleが管理します。アプリはStoreKitで検証した取引に基づき利用権を確認します。当社はカード番号やApple Accountのパスワードを受け取りません。端末のアプリデータを消してもAppleの購入履歴は残ります。"
+      ],
+      [
+        "Android 端末に保存する情報",
+        "『鬼門録』はゲーム用アカウントの登録が不要です。旅、装備、設定、試練の記録は端末内に保存し、C&C Corporation のサーバーには送りません。プレイの分析に広告や追跡ツールを使用しません。Google Play の決済診断については下記をご覧ください。"
+      ],
+      [
+        "Android での記録の保存と削除",
+        "記録の書き出しを選ぶと、Android のファイル選択画面で指定した場所にのみ .gwm ファイルが作成されます。Android の設定でアプリのデータを消去するか、アプリをアンインストールすると、端末上の旅の記録と設定が消えます。書き出したファイルは、保存先のフォルダやクラウドから別途削除してください。外部の保存先には各サービスの保管方針が適用されます。"
+      ],
+      [
+        "Android での購入と復元",
+        "決済と購入履歴は Google Play が管理します。ゲームの起動時と再開時に、購入済みの商品を Google Play に問い合わせます。端末上で購入状況を検証し、必要に応じて購入トークンを使って Google Play に購入完了を通知します。C&C Corporation はカード番号、銀行口座の情報、Google アカウントのパスワードを受け取らず、自社サーバーに購入履歴を保存しません。アプリのデータを消去しても Google Play の購入履歴は残ります。"
+      ],
+      [
+        "Google Play の決済に関する診断",
+        "決済機能の不具合を調べるため、Google Play Billing Library が決済処理、エラー、発生時刻、アプリのパッケージ名とバージョン、決済クライアントの一時的な識別子を Google に送信することがあります。端末の機種、OS、メモリ容量、言語や地域の設定、タイムゾーン、ネットワークの種類、通信事業者コードが含まれる場合もあります。"
+      ],
+      [
+        "診断情報の送信と保管",
+        "診断情報は、送信を待つ間、端末に一時保存されることがあります。Android 版は平文通信を許可しない設定で、診断情報の既定の送信先には HTTPS を使用します。Google による情報の保管と削除については、下記の Google のプライバシーポリシーをご覧ください。"
       ],
       [
         "外部ページとお問い合わせ",
@@ -261,7 +338,11 @@
     "backTop": "ページの先頭へ",
     "privacyContact": "個人情報に関するお問い合わせ",
     "caption": "デバイス別のゲーム画面",
-    "tease": "帳簿から人の名が消えると、その人を覚えていた者まで消えてしまう。"
+    "tease": "帳簿から人の名が消えると、その人を覚えていた者まで消えてしまう。",
+    "androidPlatform": "Android スマートフォン・タブレット",
+    "androidRevision": "Android 向け案内の作成日",
+    "google": "Google プライバシー ポリシー",
+    "googleLink": "https://policies.google.com/privacy?hl=ja"
   },
   "zh-Hans": {
     "title": "鬼门录",
@@ -314,20 +395,23 @@
     "faq": [
       [
         "打开解锁页面就会扣费吗？",
-        "不会。通过长栍岭后，点按“下一道关”，旅程存档完成后才会显示解锁页面。选择稍后再说会保留存档并返回标题画面，购买需通过 Apple 确认。"
+        "不会。通过长栍岭后，点按“下一道关”，旅程存档完成后才会显示解锁页面。选择稍后再说会保留存档并返回标题画面，购买需通过 Apple 确认。",
+        "打开解锁页面不会扣费。在 Android 上，请先在 Google Play 查看价格和购买账号，再确认购买。"
       ],
       [
         "如何恢复已购买的区域？",
-        "登录购买时使用的 Apple 账户，点按标题画面左上角的解锁按钮，选择“恢复购买”。这会重新验证解锁权限。旅程存档单独保存在设备上。"
+        "登录购买时使用的 Apple 账户，点按标题画面左上角的解锁按钮，选择“恢复购买”。这会重新验证解锁权限。旅程存档单独保存在设备上。",
+        "用购买时的 Google 账号登录 Google Play，点按标题画面左上角的解锁按钮，再选择“恢复购买”。旅程进度另行保存。购买只能在原商店恢复，无法在 Apple 与 Google Play 之间转移。"
       ],
       [
         "怎样将旅程转移至另一台设备？",
-        "在原设备上选择“导出存档”，保存文件。请先备份新设备上的存档，再选择“导入存档”并打开文件。"
+        "在原设备上选择“导出存档”，保存文件。请先备份新设备上的存档，再选择“导入存档”并打开文件。",
+        "旅程保存在本机。在“上次保存”中选择“导出存档”，即可在 Android 的文件选择器中指定 .gwm 文件的保存位置。在另一台设备上选择“导入存档”，打开该文件。存档不含已购买的解锁权限。"
       ]
     ],
     "policy": [
       [
-        "设备上的数据",
+        "设备上的数据 · iPhone & iPad",
         "C&C Corporation 的《鬼门录》无需注册游戏账户。旅程、装备、设置和挑战记录保存在设备上。游戏不会向我们的服务器发送游戏记录或个人信息，也不使用广告、行为跟踪或第三方分析工具。"
       ],
       [
@@ -335,8 +419,28 @@
         "本地数据会保留至删除为止。从设备中删除应用及其数据会一并删除该设备上的旅程。导出的文件和设备备份可在各自的保存位置管理或删除。"
       ],
       [
-        "购买与恢复",
+        "购买与恢复 · iPhone & iPad",
         "Apple 处理付款并管理购买记录。游戏依据 StoreKit 验证的交易确认使用权限。我们不会收到银行卡号或 Apple 账户密码。删除本地应用数据不会清除 Apple 的购买记录。"
+      ],
+      [
+        "Android 设备上的数据",
+        "《鬼门录》无需注册游戏账户。旅程、装备、设置和挑战记录保存在本机，不会发送到 C&C Corporation 的服务器。游戏不使用广告或跟踪工具分析您的游戏行为。下文另行说明 Google Play 的结算诊断。"
+      ],
+      [
+        "Android 存档与删除",
+        "只有在您主动导出存档时，游戏才会在 Android 文件选择器指定的位置创建 .gwm 副本。在 Android 设置中清除应用数据或卸载应用会删除本机的旅程和设置。请到保存文件的文件夹或云端服务中另行删除已导出的副本。外部存储服务有各自的数据保留政策。"
+      ],
+      [
+        "在 Android 上购买和恢复",
+        "Google Play 负责处理付款和管理购买记录。启动或返回游戏时，游戏会向 Google Play 查询已购商品，在设备上验证购买状态，并在需要时使用购买令牌向 Google Play 确认已完成的交易。C&C Corporation 不会收到银行卡号、银行账户信息或 Google 账号密码，也不会在自己的服务器上保存购买记录。清除应用数据不会删除 Google Play 的购买记录。"
+      ],
+      [
+        "Google Play 结算服务诊断",
+        "为了排查结算问题，Google Play 结算库可能会向 Google 发送结算操作、错误、发生时间、应用包名和版本，以及结算客户端的临时标识符。其中也可能包括设备型号、操作系统、内存容量、语言和地区设置、时区、网络类型以及移动运营商代码。"
+      ],
+      [
+        "诊断信息的传输与保留",
+        "诊断信息可能在等待发送期间临时保存在设备上。Android 版已设置为不允许明文通信，诊断服务的默认接收地址使用 HTTPS。有关 Google 如何保留和删除信息，请参阅下方的 Google 隐私政策。"
       ],
       [
         "外部网页与咨询",
@@ -349,7 +453,11 @@
     "backTop": "返回顶部",
     "privacyContact": "隐私咨询",
     "caption": "选择设备",
-    "tease": "每当账簿上的一个名字消失，记得这个人的人也会随之消失。"
+    "tease": "每当账簿上的一个名字消失，记得这个人的人也会随之消失。",
+    "androidPlatform": "Android 手机和平板电脑",
+    "androidRevision": "Android 说明编写日期",
+    "google": "Google 隐私权政策",
+    "googleLink": "https://policies.google.com/privacy?hl=zh-CN"
   },
   "zh-Hant": {
     "title": "鬼門錄",
@@ -402,20 +510,23 @@
     "faq": [
       [
         "開啟解鎖頁面就會扣款嗎？",
-        "不會。通過長栍嶺後，點選「下一道關」，旅程存檔完成後才會顯示解鎖頁面。選擇稍後再說會保留存檔並返回標題畫面，購買須經 Apple 確認。"
+        "不會。通過長栍嶺後，點選「下一道關」，旅程存檔完成後才會顯示解鎖頁面。選擇稍後再說會保留存檔並返回標題畫面，購買須經 Apple 確認。",
+        "開啟解鎖頁面不會扣款。在 Android 上，請先在 Google Play 查看價格和購買帳戶，再確認購買。"
       ],
       [
         "如何回復已購買的區域？",
-        "登入購買時使用的 Apple 帳號，點選標題畫面左上角的解鎖按鈕，再選擇「回復購買項目」。這會重新驗證解鎖權限。旅程存檔另存於裝置上。"
+        "登入購買時使用的 Apple 帳號，點選標題畫面左上角的解鎖按鈕，再選擇「回復購買項目」。這會重新驗證解鎖權限。旅程存檔另存於裝置上。",
+        "使用購買時的 Google 帳戶登入 Google Play，點選標題畫面左上角的解鎖按鈕，再選擇「回復購買項目」。旅程進度另行儲存。購買項目僅能在原商店回復，無法在 Apple 與 Google Play 之間轉移。"
       ],
       [
         "如何將旅程移至其他裝置？",
-        "在原本的裝置上選擇「匯出存檔」，保存檔案。請先備份新裝置上的存檔，再選擇「匯入存檔」並開啟檔案。"
+        "在原本的裝置上選擇「匯出存檔」，保存檔案。請先備份新裝置上的存檔，再選擇「匯入存檔」並開啟檔案。",
+        "旅程儲存在本機。在「上次儲存」中選擇「匯出存檔」，就能在 Android 的檔案選擇器中指定 .gwm 檔案的儲存位置。在另一部裝置上選擇「匯入存檔」，開啟該檔案。存檔不包含已購買的解鎖權限。"
       ]
     ],
     "policy": [
       [
-        "裝置上的資料",
+        "裝置上的資料 · iPhone & iPad",
         "C&C Corporation 的《鬼門錄》無須註冊遊戲帳號。旅程、裝備、設定與挑戰紀錄保存在裝置上。遊戲不會將遊戲紀錄或個人資料傳送至我們的伺服器，也不使用廣告、行為追蹤或第三方分析工具。"
       ],
       [
@@ -423,8 +534,28 @@
         "本機資料會保留至刪除為止。從裝置移除 App 及其資料會一併刪除該裝置上的旅程。匯出的檔案與裝置備份可在各自的儲存位置管理或刪除。"
       ],
       [
-        "購買與回復",
+        "購買與回復 · iPhone & iPad",
         "Apple 處理付款並管理購買紀錄。遊戲依據 StoreKit 驗證的交易確認使用權限。我們不會收到信用卡號或 Apple 帳號密碼。刪除本機 App 資料不會清除 Apple 的購買紀錄。"
+      ],
+      [
+        "Android 裝置上的資料",
+        "《鬼門錄》無須註冊遊戲帳號。旅程、裝備、設定與挑戰紀錄會儲存在本機，不會傳送至 C&C Corporation 的伺服器。遊戲不使用廣告或追蹤工具分析您的遊戲行為。下方另有 Google Play 帳單服務的診斷說明。"
+      ],
+      [
+        "Android 存檔與刪除",
+        "只有在您主動匯出存檔時，遊戲才會在 Android 檔案選擇器指定的位置建立 .gwm 副本。在 Android 設定中清除應用程式資料或解除安裝應用程式，會刪除本機的旅程和設定。請另行前往儲存檔案的資料夾或雲端服務，刪除已匯出的副本。外部儲存服務各有其資料保留政策。"
+      ],
+      [
+        "在 Android 上購買與回復",
+        "Google Play 負責處理付款並管理購買紀錄。啟動或返回遊戲時，遊戲會向 Google Play 查詢已購項目，在裝置上驗證購買狀態，並在需要時使用購買權杖向 Google Play 確認已完成的交易。C&C Corporation 不會收到信用卡號碼、銀行帳戶資料或 Google 帳戶密碼，也不會在自己的伺服器上儲存購買紀錄。清除應用程式資料不會刪除 Google Play 的購買紀錄。"
+      ],
+      [
+        "Google Play 帳單服務診斷",
+        "為了排查付款問題，Google Play 帳單程式庫可能會將付款操作、錯誤、發生時間、應用程式套件名稱和版本，以及帳單用戶端的暫時識別碼傳送給 Google。其中也可能包括裝置型號、作業系統、記憶體容量、語言和地區設定、時區、網路類型與行動電信業者代碼。"
+      ],
+      [
+        "診斷資訊的傳輸與保留",
+        "診斷資訊可能會在等候傳送期間暫存於裝置上。Android 版已設定為不允許明文通訊，診斷服務的預設接收網址使用 HTTPS。如需瞭解 Google 如何保留及刪除資訊，請參閱下方的 Google 隱私權政策。"
       ],
       [
         "外部網頁與諮詢",
@@ -437,6 +568,10 @@
     "backTop": "回到頂端",
     "privacyContact": "隱私權諮詢",
     "caption": "選擇裝置",
-    "tease": "每當帳簿上的名字消失，就連記得那個人的人也會跟著消失。"
+    "tease": "每當帳簿上的名字消失，就連記得那個人的人也會跟著消失。",
+    "androidPlatform": "Android 手機與平板電腦",
+    "androidRevision": "Android 說明撰寫日期",
+    "google": "Google 隱私權政策",
+    "googleLink": "https://policies.google.com/privacy?hl=zh-TW"
   }
 }
